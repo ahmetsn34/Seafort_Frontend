@@ -2,7 +2,6 @@
 if (($page['slug'] ?? '') === 'sustainability') { require __DIR__.'/sustainability.php'; return; }
 if (($page['slug'] ?? '') === 'about') { require __DIR__.'/about.php'; return; }
 $slug=$page['slug'];
-$imageKeys=['about'=>'team','values'=>'coatings','manpower-team'=>'team','marmaris'=>'coatings','references'=>'installation','careers'=>'team','get-a-quote'=>'hero','maintenance-repair'=>'steel','marine-services-2'=>'underwater','ship-supply'=>'installation','marine-services'=>'installation','services'=>'hero'];
 $image=$page['cover'];$alt=$page['cover_alt'];
 $contact=in_array($slug,['careers','get-a-quote'],true);
 if ($contact) {
@@ -34,6 +33,8 @@ site_header($page['title'],$route,$page['intro']);
     <?php if ($enquiryActions): ?><div class="enquiry-hero-actions"><?php foreach ($enquiryActions as $i => $action): ?>
         <a class="<?=$i===0?'button':'text-link light'?>" href="<?=h($action['href'])?>"><?=h($action['label'])?></a>
     <?php endforeach; ?></div><?php endif; ?>
+<?php elseif ($slug === 'manpower-team'): ?>
+    <?php if ($page['roles_link_label'] !== ''): ?><a class="text-link light" href="#page-details"><?=h($page['roles_link_label'])?></a><?php endif; ?>
 <?php else: ?>
     <a class="text-link light" href="#page-details"><?=in_array($slug,['about','values'],true)?'Explore Our Approach':'Explore the Scope'?></a>
 <?php endif; ?>
@@ -41,8 +42,17 @@ site_header($page['title'],$route,$page['intro']);
 
 <?php if($slug==='services'): ?>
 <section class="section" id="page-details"><div class="wrap"><div class="section-intro"><div><p class="eyebrow"><?=h($page['detail_eyebrow'])?></p><h2><?=site_lines($page['detail_title'])?></h2></div><p class="section-description"><?=h($page['detail_intro'])?></p></div><div class="service-directory">
-<?php $serviceSlugs=['maintenance-repair','marine-services-2','ship-supply','marine-services','ship-construction','rigging-oilfield','shipyard-services'];foreach($serviceSlugs as $i=>$ss):foreach($siteData['pages'] as $sp){if($sp['slug']===$ss)break;} [$im,$ia]=site_image($imageKeys[$ss]??'steel'); ?>
-<article class="directory-card"><a class="directory-image" href="/<?=h($ss)?>/"><img src="<?=h($sp['cover'])?>" alt="<?=h($sp['cover_alt'])?>" width="656" height="492" loading="lazy"></a><div class="directory-copy"><span class="service-number">0<?=$i+1?></span><h3><a href="/<?=h($ss)?>/"><?=h($sp['title'])?></a></h3><p><?=h($sp['intro'])?></p><a class="text-link" href="/<?=h($ss)?>/">Explore Service</a></div></article>
+<?php
+$serviceSlugs = ['maintenance-repair','marine-services-2','ship-supply','marine-services','ship-construction','rigging-oilfield','shipyard-services'];
+$pagesBySlug = array_column($siteData['pages'], null, 'slug');
+foreach ($serviceSlugs as $i => $ss):
+    if (!isset($pagesBySlug[$ss])) continue;
+    $sp = $pagesBySlug[$ss];
+    $cardImage = sf_cover_url($sp['card_image'] ?? '');
+    $cardAlt = $cardImage === '' ? $sp['cover_alt'] : ($sp['card_image_alt'] ?? '');
+    if ($cardImage === '') $cardImage = $sp['cover'];
+?>
+<article class="directory-card"><a class="directory-image" href="/<?=h($ss)?>/"><img src="<?=h($cardImage)?>" alt="<?=h($cardAlt ?: $sp['title'])?>" width="656" height="492" loading="lazy"></a><div class="directory-copy"><span class="service-number">0<?=$i+1?></span><h3><a href="/<?=h($ss)?>/"><?=h($sp['title'])?></a></h3><p><?=h($sp['intro'])?></p><a class="text-link" href="/<?=h($ss)?>/">Explore Service</a></div></article>
 <?php endforeach; ?></div></div></section>
 
 <?php elseif($slug==='references'): ?>
@@ -52,7 +62,20 @@ site_header($page['title'],$route,$page['intro']);
 <?php sf_reference_logos_render(); sf_reference_quotes_render(); ?>
 <?php elseif($slug==='manpower-team'): ?>
 <section class="section manpower-section" id="page-details"><div class="wrap">
-<?php if(($page['stats_review']['status'] ?? 'pending')==='approved'): ?><dl class="manpower-stats"><?php foreach($page['stats'] as $stat): ?><div><dt><?=h($stat['label'])?></dt><dd><?=h($stat['value'])?></dd></div><?php endforeach; ?></dl><?php endif; ?>
+<?php
+$metricsApproved = ($page['stats_review']['status'] ?? 'pending') === 'approved';
+$archived = $page['archived_workforce'];
+$metrics = $metricsApproved ? $page['stats'] : ($archived['caption'] === '' ? [] : [$archived]);
+$metrics = array_filter($metrics, static fn(array $metric): bool => $metric['value'] !== '' && $metric['label'] !== '');
+?>
+<?php if ($metrics): ?>
+<div class="manpower-figures">
+    <dl class="manpower-stats"><?php foreach ($metrics as $metric): ?>
+        <div><dt><?=h($metric['label'])?></dt><dd><?=h($metric['value'])?></dd></div>
+    <?php endforeach; ?></dl>
+    <?php if (!$metricsApproved): ?><p class="manpower-source"><?=h($archived['caption'])?></p><?php endif; ?>
+</div>
+<?php endif; ?>
 <div class="section-intro manpower-intro"><div><p class="eyebrow"><?=h($page['detail_eyebrow'])?></p><h2><?=site_lines($page['detail_title'])?></h2></div><p class="section-description"><?=h($page['detail_intro'])?></p></div>
 <div class="manpower-grid"><?php foreach($page['sections'] as $i=>$section): ?><article class="manpower-card <?=$i===3?'manpower-planning':''?>"><span class="eyebrow">0<?=$i+1?></span><h3><?=h($section['title'])?></h3><p><?=h($section['body'])?></p><?php if(!empty($section['list'])): ?><ul class="scope-list"><?php foreach($section['list'] as $item): ?><li><?=h($item)?></li><?php endforeach; ?></ul><?php endif; ?><?php if($i===3): ?><a class="text-link" href="/get-a-quote/">Discuss Requirements</a><?php endif; ?></article><?php endforeach; ?></div>
 </div></section>

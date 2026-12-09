@@ -10,6 +10,9 @@
       "category": "Technical Supply",
       "status": "published",
       "cover": "/assets/archive/flanged-pipework.webp",
+      "cover_alt": "Flanged pipe assemblies arranged on the quay",
+      "card_cover": "/assets/editorial/machined-supports.webp",
+      "card_cover_alt": "Steel component supports lined up in a workshop",
       "published_at": "2025-03-29T10:18:00+00:00",
       "created_at": "2025-03-29T10:18:00+00:00",
       "updated_at": "2025-03-29T10:18:00+00:00"
@@ -23,6 +26,9 @@
       "category": "Maintenance & Repair",
       "status": "published",
       "cover": "/assets/archive/steel-condition.webp",
+      "cover_alt": "Steel being cut along a corroded seam",
+      "card_cover": "/assets/editorial/deck-maintenance.webp",
+      "card_cover_alt": "Workers on a steel deck beneath scaffolding",
       "published_at": "2025-03-29T10:11:34+00:00",
       "created_at": "2025-03-29T10:11:34+00:00",
       "updated_at": "2025-03-29T10:11:34+00:00"
@@ -35,8 +41,10 @@
       "body": "## A practical discussion on hull maintenance\n\nGovernment representatives from 12 countries joined industry specialists and technology providers in Cape Town, South Africa, for an in-water cleaning demonstration and workshop held on 5–8 October 2026. According to the International Maritime Organization (IMO), the event supported implementation of its Biofouling Guidelines.\n\nDelivered through the IMO–Norad TEST Biofouling Project, the workshop combined technical discussions with live cleaning demonstrations by licensed South African service providers. Participants compared regulatory approaches and considered how approvals, reporting and regional cooperation could support responsible cleaning operations.\n\n## Why biofouling management matters\n\nBiofouling is the accumulation of organisms on submerged surfaces. Ships can carry these organisms between locations, creating a risk that invasive species will become established in new environments. IMO also identifies hull fouling as a factor that increases resistance through the water, affecting fuel use and emissions.\n\nCleaning requires careful planning. IMO notes that in-water methods can damage anti-fouling coatings and release organisms or other material into the surrounding water. Its guidance therefore addresses environmental protection alongside the cleaning task.\n\n## The maintenance perspective\n\nFor teams reviewing a hull-cleaning proposal, these developments underline the value of checking the surface condition, coating compatibility and local requirements before selecting a method. This is a practical takeaway from the discussion; the workshop report does not establish that one cleaning technology suits every vessel.",
       "status": "published",
       "id": "imo-biofouling-20261104",
-      "cover": "/assets/project/underwater-hull-detail.webp",
-      "cover_alt": "Illustrative underwater view from the Seafort archive; not an image of the Cape Town workshop",
+      "cover": "/assets/editorial/vessel-hull-access.webp",
+      "cover_alt": "Access platform alongside a vessel hull in the shipyard",
+      "card_cover": "/assets/editorial/workboat-alongside.webp",
+      "card_cover_alt": "A small workboat lying alongside a larger vessel",
       "published_at": "2026-11-04T09:00:00+00:00",
       "created_at": "2026-11-04T09:00:00+00:00",
       "updated_at": "2026-11-04T09:00:00+00:00"

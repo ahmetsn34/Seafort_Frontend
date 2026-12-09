@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $id = is_string($_POST['id'] ?? null) && $_POST['id'] !== '' ? $_POST['id'] : null;
         if ($action === 'save') {
-            $draftInput = array_intersect_key($_POST, array_flip(['title', 'slug', 'excerpt', 'body', 'category', 'status', 'cover']));
+            $draftInput = array_intersect_key($_POST, array_flip(['title', 'slug', 'excerpt', 'body', 'category', 'status', 'cover', 'cover_alt', 'card_cover', 'card_cover_alt']));
             foreach ($draftInput as $key => $value) {
                 if (!is_string($value)) {
                     $draftInput[$key] = '';
@@ -57,13 +57,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $postRevision = is_string($_POST['post_revision'] ?? null) ? $_POST['post_revision'] : '';
             // Validate form fields before accepting an upload, then validate again with its actual path.
             sf_validate_post($draftInput);
-            if (isset($_FILES['cover_upload']) && ($_FILES['cover_upload']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
-                $draftInput['cover'] = sf_store_upload($_FILES['cover_upload']);
+            $newUploads = [];
+            $saveInput = $draftInput;
+            try {
+                foreach (['cover', 'card_cover'] as $field) {
+                    $file = $_FILES[$field . '_upload'] ?? [];
+                    if (($_POST['remove_' . $field] ?? '') === '1') {
+                        $saveInput[$field] = '';
+                        $saveInput[$field . '_alt'] = '';
+                    } elseif (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+                        $saveInput[$field] = sf_store_upload($file);
+                        $newUploads[] = $saveInput[$field];
+                    }
+                }
+                $savedId = sf_save_post($saveInput, $id, $id !== null ? $postRevision : null);
+            } catch (Throwable $exception) {
+                foreach ($newUploads as $path) @unlink(SF_PUBLIC_DIR . $path);
+                throw $exception;
             }
-            if (isset($_POST['remove_cover']) && $_POST['remove_cover'] === '1') {
-                $draftInput['cover'] = '';
-            }
-            $savedId = sf_save_post($draftInput, $id, $id !== null ? $postRevision : null);
             $_SESSION['notice'] = $draftInput['status'] === 'published' ? 'Yazı yayımlandı. Blog sayfasında görüntülenebilir.' : 'Taslak kaydedildi. Ziyaretçiler bu yazıyı görmez.';
             admin_redirect(http_build_query(['edit' => $savedId]));
         }
@@ -227,7 +238,19 @@ $statusLabels = ['published' => 'Yayında', 'draft' => 'Taslak', 'archived' => '
                     <?php if (!empty($post['id'])): ?><a class="preview-link" href="/admin/?preview=<?= rawurlencode((string) $post['id']) ?>" target="_blank" rel="noopener">Kayıtlı sürümü önizle</a><?php endif ?>
                     <?php if (!empty($post['updated_at'])): ?><p class="timestamp">Son düzenleme: <?= sf_escape(sf_date($post['updated_at'])) ?></p><?php endif ?></section>
                     <section class="panel"><h2>Düzen</h2><label for="slug">Yazı adresi</label><div class="slug-prefix">/blog/</div><input id="slug" name="slug" value="<?= sf_escape($post['slug'] ?? '') ?>" required maxlength="150" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="yazi-basligi"><p class="field-help">Küçük İngilizce harf, rakam ve kısa çizgi kullanın. Yayımlanmış adresi değiştirmek eski bağlantıyı etkiler.</p><label for="category">Kategori</label><input id="category" name="category" value="<?= sf_escape($post['category'] ?? '') ?>" required minlength="2" maxlength="60" placeholder="Örn. Marine Maintenance" list="category-list"><datalist id="category-list"><?php foreach (array_unique(array_column($posts, 'category')) as $category): ?><option value="<?= sf_escape($category) ?>"><?php endforeach ?></datalist></section>
-                    <section class="panel"><h2>Kapak görseli</h2><?php if (!empty($post['cover'])): ?><img class="cover-preview" src="<?= sf_escape($post['cover']) ?>" alt="Mevcut yazı kapağı"><?php else: ?><div class="cover-placeholder"> Henüz görsel yok</div><?php endif ?><input type="hidden" name="cover" value="<?= sf_escape($post['cover'] ?? '') ?>"><label class="upload-label" for="cover_upload">Yeni görsel seç</label><input id="cover_upload" name="cover_upload" type="file" accept="image/jpeg,image/png,image/webp"><p class="field-help">JPEG, PNG veya WebP · en fazla 5 MB. Yüklenen görsel kaydettiğinizde kullanılır.</p><?php if (!empty($post['cover'])): ?><label class="checkbox-label"><input type="checkbox" name="remove_cover" value="1"> Kapak görselini kaldır</label><?php endif ?></section>
+                    <?php foreach (['cover'=>'Yazı içi kapak görseli', 'card_cover'=>'Blog listesi görseli'] as $field => $label): ?>
+                    <section class="panel">
+                        <h2><?= sf_escape($label) ?></h2>
+                        <?php if (!empty($post[$field])): ?><img class="cover-preview" src="<?= sf_escape($post[$field]) ?>" alt="<?= sf_escape($post[$field . '_alt'] ?? '') ?>"><?php endif ?>
+                        <input type="hidden" name="<?= $field ?>" value="<?= sf_escape($post[$field] ?? '') ?>">
+                        <label class="upload-label" for="<?= $field ?>_upload">Görsel seç</label>
+                        <input id="<?= $field ?>_upload" name="<?= $field ?>_upload" type="file" accept="image/jpeg,image/png,image/webp">
+                        <p class="field-help">JPEG, PNG veya WebP · en fazla 5 MB.</p>
+                        <label for="<?= $field ?>_alt">Görsel açıklaması</label>
+                        <input id="<?= $field ?>_alt" name="<?= $field ?>_alt" maxlength="240" value="<?= sf_escape($post[$field . '_alt'] ?? '') ?>">
+                        <?php if (!empty($post[$field])): ?><label class="checkbox-label"><input type="checkbox" name="remove_<?= $field ?>" value="1"> Görseli kaldır</label><?php endif ?>
+                    </section>
+                    <?php endforeach ?>
                 </aside>
             </form>
             <?php if (!$isNew && !empty($post['id'])): ?><div class="archive-row"><p>Bu yazıya artık ihtiyaç yoksa arşive taşıyabilirsiniz.</p><form method="post"><input type="hidden" name="csrf" value="<?= sf_escape(sf_csrf()) ?>"><input type="hidden" name="id" value="<?= sf_escape($post['id']) ?>"><input type="hidden" name="action" value="archive"><button class="danger-link" type="submit">Arşive taşı</button></form></div><?php endif ?>

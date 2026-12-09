@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/photo-edition.php';
+
 /** Plain-text site content. File paths and links have explicit allowlists. */
 function sf_content_defaults(string $type): array
 {
@@ -20,8 +22,32 @@ function sf_content_defaults(string $type): array
     return $data;
 }
 
+/** Manpower trade groups can grow or shrink as the project roles change. */
+function sf_manpower_list_schema(array $defaults, array $content): array
+{
+    foreach ($defaults['sections'] as $index => &$section) {
+        $items = $content['sections'][$index]['list'] ?? null;
+        if (is_array($items) && array_is_list($items)) {
+            $section['list'] = array_fill(0, count($items), '');
+        }
+    }
+    return $defaults;
+}
+
 function sf_content_schema_merge(array $defaults, array $saved): array
 {
+    if (($defaults['slug'] ?? null) === 'manpower-team') {
+        // Upgrade the former generic lifting role once, retaining owner edits and removals.
+        if (!array_key_exists('archived_workforce', $saved) && is_array($saved['sections'][1]['list'] ?? null)) {
+            foreach ($saved['sections'][1]['list'] as &$role) {
+                if ($role === 'Riggers and lifting-equipment operators') {
+                    $role = 'Riggers, forklift operators and crane operators';
+                }
+            }
+            unset($role);
+        }
+        $defaults = sf_manpower_list_schema($defaults, $saved);
+    }
     $result = [];
     foreach ($defaults as $key => $value) {
         $provided = $saved[$key] ?? null;
@@ -33,8 +59,10 @@ function sf_content_schema_merge(array $defaults, array $saved): array
 function sf_content_snapshot(string $type, array $defaults, array $stored): array
 {
     $content = sf_content_schema_merge($defaults, $stored);
+    if ($type === 'home') $content = sf_photo_edition('home', $content);
     if ($type === 'pages') {
         foreach ($content['pages'] as &$page) {
+            $page = sf_photo_edition('page:' . $page['slug'], $page);
             if ($page['slug'] !== 'sustainability') continue;
             foreach ($page['sustainability']['pillars']['items'] as &$pillar) {
                 if ($pillar['link_label'] === 'See our field work' && $pillar['link_href'] === '/references/') {
@@ -106,6 +134,9 @@ function sf_video_path(string $value): string
 
 function sf_content_validate_tree(array $defaults, array $input, string $prefix = ''): array
 {
+    if (($defaults['slug'] ?? null) === 'manpower-team') {
+        $defaults = sf_manpower_list_schema($defaults, $input);
+    }
     $result = [];
     if (array_diff(array_keys($input), array_keys($defaults))) throw new InvalidArgumentException('İçerik alanları tanınmadı. Sayfayı yenileyin.');
     foreach ($defaults as $key => $default) {

@@ -164,6 +164,24 @@ function sf_documents_download(string $id): never
     sf_document_send($item);
 }
 
+function sf_document_page_heading(string $route, string $breadcrumb, string $title, string $intro): void
+{
+    ?>
+    <section class="documents-hero" aria-labelledby="document-page-title">
+        <div class="wrap">
+            <div class="documents-toolbar">
+                <nav class="breadcrumbs" aria-label="Breadcrumb">
+                    <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page"><?=sf_escape($breadcrumb)?></span>
+                </nav>
+                <?php site_brochure($route); ?>
+            </div>
+            <h1 id="document-page-title"><?=sf_escape($title)?></h1>
+            <p class="documents-intro"><?=sf_escape($intro)?></p>
+        </div>
+    </section>
+    <?php
+}
+
 function sf_documents_render(string $category='', ?array $items=null): void
 {
     $items ??= sf_documents_list(true,$category);

@@ -1,0 +1,308 @@
+{
+  "home": {
+    "capabilities.items.0.image": {
+      "before": [
+        "/assets/archive/internal-welding.webp",
+        "Welder working on an internal steel structure"
+      ],
+      "after": [
+        "/assets/field/finishing-structural-steel.webp",
+        "Sparks from a worker finishing the inside of a steel section"
+      ]
+    },
+    "capabilities.items.1.image": {
+      "before": [
+        "/assets/archive/local-coating.webp",
+        "Coating work from scaffold access on an offshore structure"
+      ],
+      "after": [
+        "/assets/field/deck-coating-by-hand.webp",
+        "A technician applying red coating along the edge of a deck marking"
+      ]
+    },
+    "capabilities.items.2.image": {
+      "before": [
+        "/assets/archive/installation-lifting.webp",
+        "Crane handling of a fabricated steel assembly"
+      ],
+      "after": [
+        "/assets/field/aligning-deck-equipment.webp",
+        "A crew guiding a circular component into place using lifting slings"
+      ]
+    }
+  },
+  "page:about": {
+    "cover": {
+      "before": [
+        "/assets/archive/workshop.webp",
+        "Personnel handling a fabricated steel component inside a workshop"
+      ],
+      "after": [
+        "/assets/field/fabrication-workshop-team.webp",
+        "A worker beside fabricated steel equipment inside a workshop"
+      ]
+    },
+    "editorial.lead_image": {
+      "before": [
+        "/assets/archive/workshop.webp",
+        "Personnel handling a fabricated steel component inside a workshop"
+      ],
+      "after": [
+        "/assets/field/fabrication-workshop-team.webp",
+        "A worker beside fabricated steel equipment inside a workshop"
+      ]
+    },
+    "editorial.detail_image": {
+      "before": [
+        "/assets/archive/onboard-assembly.webp",
+        "Personnel working beneath a steel assembly on board a vessel"
+      ],
+      "after": [
+        "/assets/field/crew-at-onboard-location.webp",
+        "A crew at work beside pipework and a large circular housing on board"
+      ]
+    },
+    "editorial.wide_image": {
+      "before": [
+        "/assets/archive/site-team.webp",
+        "Personnel and coating equipment in a scaffolded work area"
+      ],
+      "after": [
+        "/assets/field/crew-at-sheltered-workface.webp",
+        "Crew members and equipment together in a sheltered work area"
+      ]
+    }
+  },
+  "page:values": {
+    "cover": {
+      "before": [
+        "/assets/archive/prepared-gratings.webp",
+        "Prepared gratings and access components arranged on deck"
+      ],
+      "after": [
+        "/assets/field/team-coordinating-onboard.webp",
+        "Crew members working together inside a vessel compartment"
+      ]
+    }
+  },
+  "page:manpower-team": {
+    "cover": {
+      "before": [
+        "/assets/archive/skilled-trades.webp",
+        "Two welders working on steel components at a marine worksite"
+      ],
+      "after": [
+        "/assets/field/team-in-vessel-compartment.webp",
+        "Two workers in protective clothing on a platform inside a vessel"
+      ]
+    }
+  },
+  "page:careers": {
+    "cover": {
+      "before": [
+        "/assets/archive/welder-at-work.webp",
+        "Welder working on a marine steel structure"
+      ],
+      "after": [
+        "/assets/field/onboard-team-portrait.webp",
+        "Five team members in workwear on deck"
+      ]
+    }
+  },
+  "page:get-a-quote": {
+    "cover": {
+      "before": [
+        "/assets/archive/vessel-evening.webp",
+        "A vessel alongside the quay in evening light"
+      ],
+      "after": [
+        "/assets/field/quayside-bow-at-sunset.webp",
+        "A vessel alongside the quay in the evening light"
+      ]
+    }
+  },
+  "page:maintenance-repair": {
+    "cover": {
+      "before": [
+        "/assets/archive/structural-repair.webp",
+        "Workers carrying out steelwork on a fabricated structural assembly"
+      ],
+      "after": [
+        "/assets/field/sheltered-welding-work.webp",
+        "A welder working on a steel joint behind a protective screen"
+      ]
+    }
+  },
+  "page:marine-services-2": {
+    "cover": {
+      "before": [
+        "/assets/project/underwater-hull-detail.webp",
+        "Underwater view of a vessel hull opening and surrounding surface"
+      ],
+      "after": [
+        "/assets/field/underwater-hull-grilles.webp",
+        "Two grilles photographed on the hull below the waterline"
+      ]
+    }
+  },
+  "page:ship-supply": {
+    "cover": {
+      "before": [
+        "/assets/archive/equipment-staging.webp",
+        "Equipment and materials prepared beside a mobile crane"
+      ],
+      "after": [
+        "/assets/field/quayside-equipment-staging.webp",
+        "Equipment frames and a vehicle beside a vessel at the quay"
+      ]
+    }
+  },
+  "page:marine-services": {
+    "cover": {
+      "before": [
+        "/assets/archive/fabricated-frame.webp",
+        "A fabricated steel support frame on its base"
+      ],
+      "after": [
+        "/assets/field/quayside-fabricated-support.webp",
+        "A fabricated steel support on the quay with cranes in the background"
+      ]
+    }
+  },
+  "page:services": {
+    "cover": {
+      "before": [
+        "/assets/archive/marine-project-overview.webp",
+        "A marine structure and transport equipment at a worksite"
+      ],
+      "after": [
+        "/assets/field/vessel-superstructure-alongside.webp",
+        "Decks, steelwork and scaffolding on a vessel alongside the quay"
+      ]
+    }
+  },
+  "page:rigging-oilfield": {
+    "cover": {
+      "before": [
+        "/assets/archive/installation-lifting.webp",
+        "Crane handling a fabricated steel assembly at a marine worksite"
+      ],
+      "after": [
+        "/assets/field/circular-component-lift.webp",
+        "A circular steel component suspended from lifting slings"
+      ]
+    }
+  },
+  "page:shipyard-services": {
+    "cover": {
+      "before": [
+        "/assets/archive/marine-worksite.webp",
+        "Vessels alongside a marine worksite"
+      ],
+      "after": [
+        "/assets/field/quayside-cranes-work-area.webp",
+        "Cranes, equipment and workers in a quayside work area"
+      ]
+    }
+  },
+  "page:ship-construction": {
+    "cover": {
+      "before": [
+        "/assets/archive/fabricated-frame.webp",
+        "A fabricated steel frame prepared in a workshop"
+      ],
+      "after": [
+        "/assets/field/steel-stiffeners-fabrication.webp",
+        "A row of triangular steel stiffeners set on a structural member"
+      ]
+    }
+  },
+  "page:sustainability": {
+    "cover": {
+      "before": [
+        "/assets/archive/vessel-evening.webp",
+        "An offshore vessel alongside a quay at dusk"
+      ],
+      "after": [
+        "/assets/field/offshore-deck-and-sea.webp",
+        "View across an offshore deck and its helideck towards the sea"
+      ]
+    },
+    "sustainability.pillars.items.0.image": {
+      "before": [
+        "/assets/archive/steel-finishing.webp",
+        "Worker grinding a steel component from scaffold access"
+      ],
+      "after": [
+        "/assets/field/repair-work-on-deck.webp",
+        "A worker grinding steel on a deck worksite after dark"
+      ]
+    },
+    "sustainability.pillars.items.1.image": {
+      "before": [
+        "/assets/archive/skilled-trades.webp",
+        "Welders working on steel components at a marine worksite"
+      ],
+      "after": [
+        "/assets/field/team-preparing-on-deck.webp",
+        "Crew in protective clothing preparing for work on an open deck"
+      ]
+    },
+    "sustainability.pillars.items.2.image": {
+      "before": [
+        "/assets/archive/prepared-gratings.webp",
+        "Prepared steel gratings arranged in a work area"
+      ],
+      "after": [
+        "/assets/field/access-gratings-ready.webp",
+        "Fabricated access gratings laid out together on a workshop floor"
+      ]
+    },
+    "sustainability.approach.image": {
+      "before": [
+        "/assets/archive/onboard-assembly.webp",
+        "Personnel coordinating assembly work on board a vessel"
+      ],
+      "after": [
+        "/assets/field/access-for-onboard-work.webp",
+        "A worker on a scaffold platform beneath an onboard structure"
+      ]
+    }
+  },
+  "slide:slide-marine": {
+    "cover": {
+      "before": [
+        "/assets/archive/marine-worksite.webp",
+        "Vessels alongside a marine worksite"
+      ],
+      "after": [
+        "/assets/field/vessel-bow-at-quay.webp",
+        "Bow of a red offshore vessel seen from the quayside"
+      ]
+    }
+  },
+  "slide:slide-coatings": {
+    "cover": {
+      "before": [
+        "/assets/archive/workshop-coating.webp",
+        "Protective coating work on a fabricated steel component"
+      ],
+      "after": [
+        "/assets/field/hull-surface-preparation.webp",
+        "An access platform beside a hull with prepared areas marked out for coating"
+      ]
+    }
+  },
+  "slide:slide-installation": {
+    "cover": {
+      "before": [
+        "/assets/archive/workshop.webp",
+        "Fabricated steel components inside a workshop"
+      ],
+      "after": [
+        "/assets/field/shop-fabricated-steel.webp",
+        "Large red steel sections on supports inside a fabrication workshop"
+      ]
+    }
+  }
+}

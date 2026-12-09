@@ -6,6 +6,50 @@
 .site-header .brand { width:170px; margin:0; }
 .site-header .primary-nav { gap:18px; margin-inline-start:auto; }
 .site-header .nav-link { font-size:.875rem; }
+.site-header .dropdown-toggle {
+    min-height:44px;
+    gap:7px;
+    font-family:inherit;
+    cursor:pointer;
+}
+.site-header .dropdown-toggle svg {
+    flex:none;
+    width:12px;
+    height:12px;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+.site-header .dropdown-toggle[aria-expanded=true] svg { transform:rotate(180deg); }
+.site-header .dropdown {
+    z-index:1;
+    inset-inline-start:-14px;
+    inset-inline-end:auto;
+    top:calc(100% + 4px);
+    width:15rem;
+    max-height:calc(100svh - 100px);
+    overflow-y:auto;
+    list-style:none;
+    margin:0;
+    padding:6px;
+    background:#fff;
+    color:#103447;
+    border:1px solid #d5e1e8;
+    border-radius:6px;
+    box-shadow:0 12px 28px #10344722;
+}
+.site-header .dropdown a {
+    display:block;
+    padding:10px 12px;
+    font-size:.875rem;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+    text-align:start;
+}
+.site-header .dropdown a:hover,
+.site-header .dropdown a:focus-visible,
+.site-header .dropdown a[aria-current=page] { background:#edf5f9; color:#005580; }
+.site-header .dropdown-toggle:focus-visible,
+.site-header .dropdown a:focus-visible { outline:2px solid #2398c9; outline-offset:1px; }
 .site-header .header-actions {
     gap:10px;
     margin:0;
@@ -79,6 +123,22 @@
     }
     .site-header .primary-nav.open { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; }
     .site-header .primary-nav .nav-link { min-height:48px; padding:12px 0; font-size:1rem; }
+    .site-header .primary-nav.open { align-items:start; }
+    .site-header .nav-group { width:100%; min-width:0; }
+    .site-header .dropdown {
+        position:static;
+        width:100%;
+        max-height:none;
+        margin-block-end:8px;
+        padding:3px;
+        background:#f3f7f9;
+        border:0;
+        border-inline-start:2px solid #a9cadb;
+        border-radius:0;
+        box-shadow:none;
+    }
+    .site-header .dropdown a { padding:11px 10px; line-height:1.55; }
+    .site-header .dropdown-toggle { white-space:normal; text-align:start; }
     .site-header .primary-nav .nav-link.active,
     .site-header .primary-nav .nav-link:hover { color:#036b9e; }
     .site-header .header-actions .header-quote { display:none; }

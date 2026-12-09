@@ -17,6 +17,9 @@ $pageIndex = null;
 if ($type === 'pages') {
     foreach ($content['pages'] as $index => $page) if (($page['slug'] ?? '') === $slug) $pageIndex = $index;
     if ($pageIndex === null) { http_response_code(404); exit('Sayfa bulunamadı.'); }
+    if ($slug === 'manpower-team') {
+        $meta['intro'] = 'Çalışan sayısını, kaynağını ve rol gruplarını buradan güncelleyebilirsiniz. Güncel göstergeler teyit edildiğinde arşivdeki sayının yerini alır.';
+    }
 }
 $base = '/admin/content.php?type=' . $type . ($type === 'pages' ? '&page=' . rawurlencode($slug) : '');
 $error = '';
@@ -24,6 +27,14 @@ $notice = '';
 
 function content_label(string $key): string
 {
+    static $pageLabels = [
+        'definition'=>'FPU açılımı ve kısa tanımı',
+        'archived_workforce'=>'Önceki sitede yayımlanan çalışan sayısı',
+        'roles_link_label'=>'Ekip rollerine giden bağlantı metni',
+        'card_image'=>'Hizmetler listesindeki kart görseli',
+        'card_image_alt'=>'Kart görselinin açıklaması',
+    ];
+    if (isset($pageLabels[$key])) return $pageLabels[$key];
     static $labels = ['editorial'=>'About sayfa düzeni','lead_image'=>'İlk görsel','lead_image_alt'=>'İlk görsel açıklaması','lead_caption'=>'İlk görsel alt yazısı','detail_image'=>'İkinci görsel','detail_image_alt'=>'İkinci görsel açıklaması','detail_caption'=>'İkinci görsel alt yazısı','wide_image'=>'Alt bölüm görseli','wide_image_alt'=>'Alt bölüm görsel açıklaması','wide_caption'=>'Alt bölüm görsel alt yazısı','cta_eyebrow'=>'Alt çağrı üst etiketi','cta_title'=>'Alt çağrı başlığı','cta_body'=>'Alt çağrı metni','navigation'=>'Menü ve düğme adları','references_label'=>'Referanslar bağlantı adı','certificates_label'=>'Sertifikalar bağlantı adı','ege_derin_label'=>'EGE DERİN bağlantı adı','archive'=>'Kurumsal kaynak arşivi (yalnızca yönetici)','folder_url'=>'Ana SharePoint / OneDrive klasör bağlantısı','note'=>'Arşiv / teslim notu','stats_review'=>'Rakamların doğrulanması','status'=>'Onay durumu','source'=>'Bilgi kaynağı / onaylayan kişi','checked_at'=>'Teyit tarihi (YYYY-AA-GG)','sustainability'=>'Sustainability sayfa düzeni','navigation'=>'Sayfa içi bölüm bağlantıları','overview'=>'Giriş ve tanıtım','pillars'=>'Üç ana odak kartı','approach'=>'Görselli yaklaşım bölümü','commitments'=>'Çalışma ilkeleri','documents'=>'Broşür ve doküman alanı','whatsapp'=>'WhatsApp destek düğmesi','message'=>'Hazır WhatsApp mesajı','stats'=>'Çalışan ve deneyim göstergeleri','value'=>'Gösterge değeri','social'=>'Sosyal medya hesapları','linkedin_url'=>'LinkedIn adresi','instagram_url'=>'Instagram adresi','youtube_url'=>'YouTube adresi','facebook_url'=>'Facebook adresi','projects'=>'Projeler sayfası','page_eyebrow'=>'Sayfa üst etiketi','detail_eyebrow'=>'Ayrıntı üst etiketi','detail_title'=>'Ayrıntı başlığı','detail_intro'=>'Ayrıntı açıklaması','hero_link_label'=>'Üst bölüm bağlantı metni','hero_positioning'=>'Üst bölüm kısa mesajı','hero_positioning_emphasis'=>'Üst bölüm vurgu metni','team'=>'Ekip sayfası','meta'=>'Ana sayfa üst bilgileri','tab'=>'Sekme başlığı','hero_title'=>'Açılışta sabit ana başlık','hero_intro'=>'Açılışta sabit açıklama','activities_intro'=>'Saha fotoğrafları giriş metni','activities'=>'Saha fotoğrafları ve hizmet bağlantıları','directory_eyebrow'=>'Rehber üst etiketi','directory_title'=>'Rehber başlığı','directory_intro'=>'Rehber açıklaması','careers_eyebrow'=>'Kariyer üst etiketi','careers_title'=>'Kariyer başlığı','careers_body'=>'Kariyer açıklaması','careers_label'=>'Kariyer düğmesi','image_label'=>'Görsel etiketi','detail'=>'Ayrıntı metni','settings'=>'Site bilgileri','company'=>'Şirket adı','email'=>'Genel iletişim e-postası','footer_tagline'=>'Alt bilgi açıklaması','services'=>'Hizmetler','capabilities'=>'Yetkinlikler','process'=>'Çalışma yaklaşımı','values'=>'Değerler','careers'=>'Kariyer alanı','quote'=>'İletişim alanı','cta'=>'Yönlendirme','fpu'=>'FPU çelik işleri ve video','eyebrow'=>'Üst etiket','title'=>'Başlık','intro'=>'Giriş metni','description'=>'Açıklama','body'=>'Metin','text'=>'Metin','heading'=>'Başlık','label'=>'Etiket','href'=>'Bağlantı','link_href'=>'Bağlantı','url'=>'Bağlantı','link_label'=>'Düğme metni','button_label'=>'Düğme metni','button_href'=>'Düğme bağlantısı','image'=>'Görsel','image_alt'=>'Görsel açıklaması','cover'=>'Görsel','cover_alt'=>'Görsel açıklaması','poster'=>'Video kapak görseli','poster_alt'=>'Kapak görselinin açıklaması','video_url'=>'Video dosyası','video_caption'=>'Video altı açıklama','video_title'=>'Video başlığı','video_placeholder'=>'Video hazırlık metni','video_note'=>'Video açıklaması','items'=>'İçerikler','cards'=>'Kartlar','tabs'=>'Sekmeler','steps'=>'Adımlar','sections'=>'İçerik bölümleri','list'=>'Maddeler','bullet'=>'Madde','bullets'=>'Maddeler','summary'=>'Kısa açıklama','footer'=>'Alt bilgi','tagline'=>'Kısa tanıtım','number'=>'Numara / sıra etiketi','photo_label'=>'Görsel etiketi','secondary_label'=>'İkinci düğme metni','secondary_href'=>'İkinci düğme bağlantısı','primary_label'=>'Düğme metni','primary_href'=>'Düğme bağlantısı','blog'=>'Blog alanı','empty'=>'Boş durum metni','hero'=>'Üst bölüm','seo'=>'Arama motoru metinleri','meta_title'=>'Sayfa başlığı','meta_description'=>'Sayfa açıklaması','slug'=>'Sayfa adresi'];
     return $labels[$key] ?? (ctype_digit($key) ? (string) ((int) $key + 1) . '. öğe' : ucwords(str_replace('_', ' ', $key)));
 }
@@ -68,6 +79,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         if (!is_array($submitted)) throw new InvalidArgumentException('İçerik alanları eksik geldi. Sayfayı yenileyin.');
         $revision = is_string($_POST['revision'] ?? null) ? $_POST['revision'] : '';
         if ($type === 'pages') {
+            if ($slug === 'manpower-team') {
+                foreach ($submitted['sections'] ?? [] as $index => $section) {
+                    if (!is_string($section['list'] ?? null)) continue;
+                    $lines = preg_split('/\r\n|\r|\n/', $section['list']);
+                    $submitted['sections'][$index]['list'] = array_values(array_filter(array_map('trim', $lines), static fn(string $line): bool => $line !== ''));
+                }
+            }
             $input = $content;
             $input['pages'][$pageIndex] = $submitted;
         } else $input = $submitted;
@@ -85,10 +103,17 @@ if (isset($_SESSION['content_notice'])) { $notice = (string) $_SESSION['content_
 
 function render_content_fields(array $data, array $path = [], int $depth = 0): void
 {
+    global $type, $slug;
+    $isWorkforce = $type === 'pages' && $slug === 'manpower-team';
     foreach ($data as $key => $value) {
         $next = [...$path, $key];
         $id = content_field_id($next);
         $name = 'content' . implode('', array_map(static fn($part): string => '[' . $part . ']', $next));
+        if ($isWorkforce && $key === 'list' && ($path[0] ?? null) === 'sections' && is_array($value)) {
+            $label = ($path[1] ?? null) === 3 ? 'Planlama bilgileri' : 'Bu gruptaki roller';
+            ?><div class="content-field"><label for="<?=sf_escape($id)?>"><?=sf_escape($label)?></label><textarea id="<?=sf_escape($id)?>" name="<?=sf_escape($name)?>" rows="5"><?=sf_escape(implode("\n", $value))?></textarea><p class="field-help">Her maddeyi ayrı satıra yazın. Bir rolü kaldırmak için o satırı silin.</p></div><?php
+            continue;
+        }
         if (is_array($value)) { ?>
         <details class="content-group depth-<?=$depth?>" <?=$depth < 1 ? 'open' : ''?>><summary><?=sf_escape(is_int($key) ? ($value['title'] ?? $value['tab'] ?? $value['heading'] ?? content_label((string)$key)) : content_label((string)$key))?></summary><div class="content-group-fields"><?php render_content_fields($value, $next, $depth + 1); ?></div></details>
         <?php continue; }

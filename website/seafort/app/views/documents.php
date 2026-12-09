@@ -10,7 +10,8 @@ $matches=array_filter($documents, static fn(array $item): bool =>
 );
 site_header($documentSettings['title'],'/documents/',$documentSettings['intro']);
 ?>
-<main id="main"><section class="documents-hero"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Documents</span></nav><div class="documents-hero-content"><div><p class="eyebrow eyebrow-light">SEAFORT / DOCUMENTATION</p><h1><?=h($documentSettings['title'])?></h1><p><?=h($documentSettings['intro'])?></p></div><svg viewBox="0 0 110 120" class="documents-hero-icon" aria-hidden="true"><path d="M29 9h39l22 24v72H29ZM67 9v26h23M41 52h35M41 66h35M41 80h22M17 23v92h60"/></svg></div></div></section>
+<main id="main">
+<?php sf_document_page_heading('/documents/', 'Documents', $documentSettings['title'], $documentSettings['intro']); ?>
 <section class="section documents-section"><div class="wrap">
 <?php if ($showBrochure): ?>
     <div class="company-brochure">

@@ -120,8 +120,34 @@ function sf_posts(bool $publishedOnly = true): array
 {
     $data = sf_read_json('posts.json', ['version' => 1, 'posts' => []]);
     $posts = array_values(array_filter($data['posts'] ?? [], static fn(mixed $post): bool => is_array($post) && (!$publishedOnly || ($post['status'] ?? '') === 'published')));
+    $posts = array_map('sf_post_editorial_media', $posts);
     usort($posts, static fn(array $a, array $b): int => strcmp((string) ($b['published_at'] ?? $b['updated_at'] ?? ''), (string) ($a['published_at'] ?? $a['updated_at'] ?? '')));
     return $posts;
+}
+
+/** Fill new media fields on older installations without changing custom or explicitly removed images. */
+function sf_post_editorial_media(array $post): array
+{
+    static $defaults = null;
+    if ($defaults === null) {
+        $file = SF_ROOT . '/seed/posts.json';
+        $seed = is_file($file) ? json_decode((string)file_get_contents($file), true, 64, JSON_THROW_ON_ERROR) : [];
+        $defaults = array_column($seed['posts'] ?? [], null, 'id');
+    }
+    $id = $post['id'] ?? '';
+    $default = $defaults[$id] ?? null;
+    if (!$default) return $post;
+    $originalNewsAlt = 'Illustrative underwater view from the Seafort archive; not an image of the Cape Town workshop';
+    if ($id === 'imo-biofouling-20261104'
+        && ($post['cover'] ?? '') === '/assets/project/underwater-hull-detail.webp'
+        && in_array(trim((string)($post['cover_alt'] ?? '')), ['', $originalNewsAlt], true)) {
+        $post['cover'] = $default['cover'];
+        $post['cover_alt'] = $default['cover_alt'];
+    }
+    if (($post['cover'] ?? '') === ($default['cover'] ?? null)) {
+        $post += array_intersect_key($default, array_flip(['cover_alt', 'card_cover', 'card_cover_alt']));
+    }
+    return $post;
 }
 
 function sf_post(string $slug): ?array
@@ -197,6 +223,19 @@ function sf_validate_post(array $input): array
         throw new InvalidArgumentException('Geçersiz yayın durumu.');
     }
     $fields['cover'] = sf_cover_path($fields['cover']);
+    // Old editor forms and importers can omit the new fields. Keep their stored values.
+    if (array_key_exists('card_cover', $input)) {
+        if (!is_string($input['card_cover'])) throw new InvalidArgumentException('Liste görseli geçersiz.');
+        $fields['card_cover'] = sf_cover_path($input['card_cover']);
+    }
+    foreach (['cover_alt', 'card_cover_alt'] as $key) {
+        if (!array_key_exists($key, $input)) continue;
+        $alt = $input[$key];
+        if (!is_string($alt) || !preg_match('//u', $alt) || preg_match('/[\x00-\x1f\x7f]/', $alt) || sf_strlen($alt)>240) {
+            throw new InvalidArgumentException('Görsel açıklaması en fazla 240 karakter olmalıdır.');
+        }
+        $fields[$key] = trim($alt);
+    }
     return $fields;
 }
 

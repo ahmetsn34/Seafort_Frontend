@@ -55,6 +55,7 @@
   },
   "fpu": {
     "eyebrow": "FPU STEEL WORKS",
+    "definition": "A Floating Production Unit (FPU) is an offshore platform that receives oil or gas from subsea wells and processes it at sea.",
     "title": "Steelwork for\nFPU projects.",
     "description": "Steel renewal and modification for FPU structures, from workshop preparation to welding at the onboard work location.",
     "detail": "Affected sections are removed and replacement components prepared to the engineering drawings. Installation includes welding, grinding and finishing to suit the existing structure, with pipe supports and scaffolding arranged around the work.",
@@ -76,8 +77,8 @@
         "eyebrow": "REPAIR & FABRICATION",
         "title": "Steel renewal.\nStructural repair.",
         "body": "Corroded or damaged sections are removed and renewed to the repair drawings. Workshop preparation leads into onboard welding, grinding and finishing.",
-        "image": "/assets/archive/internal-welding.webp",
-        "image_alt": "Welder working on an internal steel structure",
+        "image": "/assets/field/finishing-structural-steel.webp",
+        "image_alt": "Sparks from a worker finishing the inside of a steel section",
         "image_label": "STEEL & STRUCTURAL WORK",
         "list": [
           "Tank and plate renewal",
@@ -92,8 +93,8 @@
         "eyebrow": "CORROSION PROTECTION",
         "title": "Prepare the surface.\nProtect the structure.",
         "body": "Tank and deck cleaning, washing and drying prepare the area for the specified treatment. Abrasive or mechanical preparation is followed by spray, brush, roller and local touch-up coating.",
-        "image": "/assets/archive/local-coating.webp",
-        "image_alt": "Coating work from scaffold access on an offshore structure",
+        "image": "/assets/field/deck-coating-by-hand.webp",
+        "image_alt": "A technician applying red coating along the edge of a deck marking",
         "image_label": "SURFACE PREPARATION & COATINGS",
         "list": [
           "Abrasive and mechanical preparation",
@@ -108,8 +109,8 @@
         "eyebrow": "INSTALLATION SUPPORT",
         "title": "Equipment foundations.\nOnboard installation.",
         "body": "Fabricated foundations and supports connect equipment and modules to the structure. Installation brings together lifting, fitting and the associated piping or mechanical connections.",
-        "image": "/assets/archive/installation-lifting.webp",
-        "image_alt": "Crane handling of a fabricated steel assembly",
+        "image": "/assets/field/aligning-deck-equipment.webp",
+        "image_alt": "A crew guiding a circular component into place using lifting slings",
         "image_label": "OFFSHORE EQUIPMENT & MODULES",
         "list": [
           "Equipment foundations and supports",

@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/photo-edition.php';
+
 /** Projects, employee profiles and hero slides share the existing atomic JSON store. */
 function sf_collection_file(string $type): string
 {
@@ -14,6 +16,11 @@ function sf_collection(string $type, bool $publishedOnly = true): array
 {
     $data = sf_read_json(sf_collection_file($type), ['version' => 1, 'items' => []]);
     $items = array_values(array_filter($data['items'] ?? [], static fn(mixed $item): bool => is_array($item) && (!$publishedOnly || ($item['status'] ?? '') === 'published')));
+    if ($type === 'slides') {
+        foreach ($items as $index => $slide) {
+            $items[$index] = sf_photo_edition('slide:' . ($slide['id'] ?? ''), $slide);
+        }
+    }
     usort($items, static fn(array $a, array $b): int => ((int) ($a['order'] ?? 0) <=> (int) ($b['order'] ?? 0)) ?: strcmp((string) ($a['created_at'] ?? ''), (string) ($b['created_at'] ?? '')));
     return $items;
 }

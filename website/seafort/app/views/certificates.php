@@ -4,7 +4,8 @@ $certificates=sf_documents_list(true,'certificate');
 $weldingDocuments=sf_documents_list(true,'wps');
 site_header($certificateCopy['certificate_title'],$route,$certificateCopy['certificate_intro']);
 ?>
-<main id="main" class="certificates-page"><section class="documents-hero"><div class="wrap"><nav class="breadcrumbs"><a href="/">Home</a><span aria-hidden="true">/</span><span>Certificates</span></nav><p class="eyebrow eyebrow-light">SEAFORT / DOCUMENTATION</p><h1><?=h($certificateCopy['certificate_title'])?></h1><p class="certificate-lead"><?=h($certificateCopy['certificate_intro'])?></p></div></section>
+<main id="main" class="certificates-page">
+<?php sf_document_page_heading($route, 'Certificates', $certificateCopy['certificate_title'], $certificateCopy['certificate_intro']); ?>
 <section class="section"><div class="wrap">
 <?php if($certificates || $weldingDocuments):?>
     <?php if($certificates):?><div class="certificate-group"><p class="eyebrow">COMPANY DOCUMENTATION</p><h2>Certificates</h2><?php sf_documents_render('certificate', $certificates);?></div><?php endif;?>

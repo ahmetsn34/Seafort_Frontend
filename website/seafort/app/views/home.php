@@ -9,7 +9,14 @@
 </div></section>
 
 <section class="section fpu-section" id="fpu-steelworks" aria-labelledby="fpu-heading"><div class="wrap fpu-layout">
-  <div class="fpu-copy"><p class="eyebrow"><?=h($c['fpu']['eyebrow'])?></p><h2 id="fpu-heading"><?=site_lines($c['fpu']['title'])?></h2><p class="fpu-intro"><?=h($c['fpu']['description'])?></p><p><?=h($c['fpu']['detail'])?></p><a class="button" href="<?=h($c['fpu']['link_href'])?>"><?=h($c['fpu']['label'])?></a></div>
+  <div class="fpu-copy">
+    <p class="eyebrow"><?=h($c['fpu']['eyebrow'])?></p>
+    <h2 id="fpu-heading"><?=site_lines($c['fpu']['title'])?></h2>
+    <?php if ($c['fpu']['definition'] !== ''): ?><p class="fpu-intro"><?=h($c['fpu']['definition'])?></p><?php endif; ?>
+    <p><?=h($c['fpu']['description'])?></p>
+    <p><?=h($c['fpu']['detail'])?></p>
+    <a class="button" href="<?=h($c['fpu']['link_href'])?>"><?=h($c['fpu']['label'])?></a>
+  </div>
   <figure class="fpu-media">
     <?php if($c['fpu']['video_url'] !== ''): ?>
       <figcaption class="company-film-caption"><h3><?=h($c['fpu']['video_title'])?></h3><p><?=h($c['fpu']['video_caption'])?></p></figcaption>

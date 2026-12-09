@@ -40,16 +40,36 @@ function site_image(string $key): array {
     ];
     return $images[$key] ?? $images['steel'];
 }
+function site_nav_group(string $id, string $label, array $links, string $route, bool $sectionActive = false): void {
+    $active = $sectionActive || array_key_exists($route, $links);
+    ?>
+<div class="nav-group">
+    <button type="button" class="nav-link dropdown-toggle<?=$active?' active':''?>" aria-expanded="false" aria-controls="nav-<?=h($id)?>">
+        <span><?=h($label)?></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+    </button>
+    <ul class="dropdown" id="nav-<?=h($id)?>" hidden>
+        <?php foreach ($links as $href => $text): ?>
+        <li><a href="<?=h($href)?>" <?=$route===$href?'aria-current="page"':''?>><?=h($text)?></a></li>
+        <?php endforeach; ?>
+    </ul>
+</div>
+<?php }
 function site_header(string $title, string $route, string $description = '', array $seoContext = []): void {
     global $siteConfig;
     $home = $route === '/';
+    $documentLibrary = in_array($route, ['/documents/', '/certificates/'], true);
     $seo = sf_seo_document($title,$route,$description,$siteConfig,$seoContext);
     $indexable = $seo['indexable'];
     $canonical = $seo['canonical'];
     $robots = $indexable ? 'index,follow,max-image-preview:large' : (($siteConfig['indexable']??false)===true ? 'noindex,follow' : 'noindex,nofollow');
     $schemaJson = $seo['graph'] === null ? '' : sf_seo_json($seo['graph']);
     $schemaPolicy = $schemaJson === '' ? '' : " 'sha256-".base64_encode(hash('sha256',$schemaJson,true))."'";
-    $about = in_array($route, ['/about/','/values/','/marmaris/','/manpower-team/'], true);
+    $companyLinks = ['/about/'=>'About Seafort', '/values/'=>'Our Values', '/manpower-team/'=>'Manpower & Team', '/marmaris/'=>'Marmaris', '/contact/'=>'Contact'];
+    $workLinks = ['/services/'=>'Our Services', '/projects/'=>'Projects', '/references/'=>$siteConfig['navigation']['references_label'] ?? 'References'];
+    if (sf_reference_custom_page('ege-derin', !$siteConfig['indexable'])) {
+        $workLinks['/ege-derin/'] = $siteConfig['navigation']['ege_derin_label'] ?? 'EGE DERİN';
+    }
+    $resourceLinks = ['/documents/'=>'Documents', '/certificates/'=>$siteConfig['navigation']['certificates_label'] ?? 'Certificates'];
     $services = in_array($route, ['/services/','/maintenance-repair/','/marine-services/','/marine-services-2/','/ship-supply/','/ship-construction/','/rigging-oilfield/','/shipyard-services/'], true);
     header('Content-Type: text/html; charset=utf-8');
     header('X-Content-Type-Options: nosniff');
@@ -86,17 +106,16 @@ function site_header(string $title, string $route, string $description = '', arr
 <?php if($route==='/sustainability/'): ?><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/sustainability.css'))?>"><?php endif; ?>
 <?php if(in_array($route,['/get-a-quote/','/careers/'],true)): ?><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/forms.css'))?>"><?php endif; ?>
 <link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/header-20261119.css'))?>">
-</head><body id="top" class="<?=$home?'home-page':'interior-page'?><?=$route==='/sustainability/'?' sustainability-page':''?>">
+</head><body id="top" class="<?=$home?'home-page':'interior-page'?><?=$documentLibrary?' document-library':''?><?=$route==='/sustainability/'?' sustainability-page':''?>">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header" id="site-header"><div class="header-inner wrap">
 <a class="brand" href="/" aria-label="Seafort home"><img class="logo logo-light" src="/assets/logo-white.png" width="440" height="109" alt="Seafort Service"><img class="logo logo-dark" src="/assets/logo-dark.png" width="445" height="117" alt="" aria-hidden="true"></a>
 <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
 <a class="nav-link <?=$home?'active':''?>" href="/" <?=$home?'aria-current="page"':''?>>Home</a>
-<a class="nav-link <?=$about?'active':''?>" href="/about/" <?=$route==='/about/'?'aria-current="page"':''?>>About</a>
-<a class="nav-link <?=$services?'active':''?>" href="/services/" <?=$route==='/services/'?'aria-current="page"':''?>>Services</a>
-<a class="nav-link <?=$route==='/references/'?'active':''?>" href="/references/" <?=$route==='/references/'?'aria-current="page"':''?>><?=h($siteConfig['navigation']['references_label']??'References')?></a>
-<a class="nav-link <?=str_starts_with($route,'/projects/')?'active':''?>" href="/projects/" <?=$route==='/projects/'?'aria-current="page"':''?>>Projects</a>
-<a class="nav-link <?=$route==='/sustainability/'?'active':''?>" href="/sustainability/">Sustainability</a>
+<?php site_nav_group('company', 'Company', $companyLinks, $route); ?>
+<?php site_nav_group('work', 'Our Work', $workLinks, $route, $services || str_starts_with($route, '/projects/')); ?>
+<a class="nav-link <?=$route==='/sustainability/'?'active':''?>" href="/sustainability/" <?=$route==='/sustainability/'?'aria-current="page"':''?>>Sustainability</a>
+<?php site_nav_group('resources', 'Resources', $resourceLinks, $route); ?>
 </nav>
 <div class="header-actions">
 <a class="header-careers <?=$route==='/careers/'?'is-active':''?>" href="/careers/" <?=$route==='/careers/'?'aria-current="page"':''?>><?=h($siteConfig['navigation']['careers_label']??'Careers')?></a>
@@ -108,7 +127,7 @@ function site_header(string $title, string $route, string $description = '', arr
 <div class="language-dock-panel"><label for="site-language">Language</label><select id="site-language" aria-label="Language"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option><option value="ar" lang="ar">العربية</option><option value="ru" lang="ru">Русский</option><option value="zh-CN" lang="zh-CN">简体中文</option></select></div>
 </details>
 <p id="language-status" class="sr-only" role="status" data-no-translate></p>
-<?php site_brochure($route); ?>
+<?php if (!$documentLibrary) site_brochure($route); ?>
 <?php }
 function site_footer(): void { global $siteConfig; ?>
 <footer class="footer"><div class="wrap"><div class="footer-top">
@@ -123,14 +142,30 @@ function site_footer(): void { global $siteConfig; ?>
 function site_cta(?string $label = null, ?string $href = null): void { global $homeContent; $copy = $homeContent['quote']; ?>
 <section class="closing-cta"><div class="wrap"><div><p class="eyebrow eyebrow-light"><?=h($copy['eyebrow'])?></p><h2><?=site_lines($copy['title'])?></h2></div><a class="button" href="<?=h($href ?? $copy['link_href'])?>"><?=h($label ?? $copy['label'])?></a></div></section>
 <?php }
-function site_post_card(array $post): void {
-    $cover = sf_cover_url((string)($post['cover'] ?? '')) ?: '/assets/project/steel-grinding.webp';
+function site_post_card(array $post, bool $showImage = true): void {
+    $cover = $showImage ? sf_cover_url((string)($post['card_cover'] ?? '')) : '';
+    $href = '/blog/'.$post['slug'].'/';
     ?>
-<article class="post-card"><a class="post-image" href="/blog/<?=h($post['slug'])?>/"><img src="<?=h($cover)?>" alt="<?=h($post['title'])?>" loading="lazy" width="656" height="492"></a><div class="post-meta"><span><?=h($post['category'])?></span><?php if (!empty($post['published_at'])): ?><time datetime="<?=h($post['published_at'])?>"><?=h(date('d M Y', strtotime($post['published_at'])))?></time><?php endif; ?></div><h3><a href="/blog/<?=h($post['slug'])?>/"><?=h($post['title'])?></a></h3><p><?=h($post['excerpt'])?></p><a class="text-link" href="/blog/<?=h($post['slug'])?>/">Read Article</a></article>
+<article class="post-card<?=$cover===''?' post-card-text':''?>">
+    <?php if ($cover !== ''): ?><a class="post-image" href="<?=h($href)?>" tabindex="-1" aria-label="<?=h($post['title'])?>"><img src="<?=h($cover)?>" alt="<?=h($post['card_cover_alt'] ?? '')?>" loading="lazy" width="850" height="540"></a><?php endif; ?>
+    <div class="post-meta"><span><?=h($post['category'])?></span><?php if (!empty($post['published_at'])): ?><time datetime="<?=h($post['published_at'])?>"><?=h(date('d M Y', strtotime($post['published_at'])))?></time><?php endif; ?></div>
+    <h3><a href="<?=h($href)?>"><?=h($post['title'])?></a></h3>
+    <?php if (!empty($post['excerpt'])): ?><p><?=h($post['excerpt'])?></p><?php endif; ?>
+</article>
 <?php }
-function site_blog_strip(): void {
+function site_blog_strip(?string $currentSlug = null): void {
     global $homeContent;
     $copy = $homeContent['blog'];
-    $posts = array_slice(sf_posts(true),0,3); if (!$posts) return; ?>
-<section class="section latest"><div class="wrap"><div class="section-intro"><div><p class="eyebrow"><?=h($copy['eyebrow'])?></p><h2><?=site_lines($copy['title'])?></h2></div><a class="text-link" href="/blog/"><?=h($copy['label'])?></a></div><div class="post-grid"><?php foreach($posts as $post) site_post_card($post); ?></div></div></section>
+    $posts = sf_posts(true);
+    $isRelated = $currentSlug !== null;
+    if ($isRelated) $posts = array_filter($posts, static fn($post) => $post['slug'] !== $currentSlug);
+    $posts = array_slice($posts, 0, $isRelated ? 2 : 3);
+    if (!$posts) return; ?>
+<section class="section latest"><div class="wrap">
+    <div class="section-intro"><div>
+        <?php if (!$isRelated): ?><p class="eyebrow"><?=h($copy['eyebrow'])?></p><?php endif; ?>
+        <h2><?=$isRelated?'More articles':site_lines($copy['title'])?></h2>
+    </div><a class="text-link" href="/blog/"><?=h($copy['label'])?></a></div>
+    <div class="post-grid<?=$isRelated?' post-grid-related':''?>"><?php foreach ($posts as $post) site_post_card($post, false); ?></div>
+</div></section>
 <?php }
