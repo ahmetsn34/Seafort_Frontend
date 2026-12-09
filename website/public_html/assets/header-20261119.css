@@ -243,6 +243,8 @@
     main .wrap, .footer .wrap { width:min(1480px,calc(100% - 120px)); }
 }
 @media(max-width:760px) {
+    /* Give a published brochure its own row above the mobile breadcrumb. */
+    body > .brochure-rail + main .breadcrumbs { padding-block-start: 2.5rem; }
     /* Use the fixed top row so the tab never tracks over text or slide controls. */
     .site-header .header-inner {
         width:auto;
