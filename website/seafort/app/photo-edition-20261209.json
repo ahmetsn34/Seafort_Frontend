@@ -290,13 +290,17 @@
         "Equipment and materials prepared beside a mobile crane"
       ],
       "after": [
-        "/assets/illustrations/svc-generators-staged.webp",
-        "Diesel generators lined up on pallets inside a warehouse"
+        "/assets/illustrations/svc-supply-vessel-entering-st-johns.webp",
+        "The red offshore supply vessel K.J. Gardner entering St. John’s Harbour"
       ],
       "also_before": [
         [
           "/assets/field/quayside-equipment-staging.webp",
           "Equipment frames and a vehicle beside a vessel at the quay"
+        ],
+        [
+          "/assets/illustrations/svc-generators-staged.webp",
+          "Diesel generators lined up on pallets inside a warehouse"
         ]
       ]
     },
@@ -306,8 +310,14 @@
         "An enclosed blue generator unit at the worksite"
       ],
       "after": [
-        "/assets/illustrations/svc-vessel-storeroom.webp",
-        "Packaged provisions on shelves in a ship’s storeroom"
+        "/assets/illustrations/svc-supply-vessel-off-montrose.webp",
+        "An offshore supply vessel heading out to sea off the rocky coast of Montrose"
+      ],
+      "also_before": [
+        [
+          "/assets/illustrations/svc-vessel-storeroom.webp",
+          "Packaged provisions on shelves in a ship’s storeroom"
+        ]
       ]
     }
   },

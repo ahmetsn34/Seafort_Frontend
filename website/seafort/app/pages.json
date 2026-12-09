@@ -455,13 +455,13 @@
         "label": "Discuss Your Project",
         "href": "/get-a-quote/"
       },
-      "cover": "/assets/illustrations/svc-generators-staged.webp",
-      "cover_alt": "Diesel generators lined up on pallets inside a warehouse",
+      "cover": "/assets/illustrations/svc-supply-vessel-entering-st-johns.webp",
+      "cover_alt": "The red offshore supply vessel K.J. Gardner entering St. John’s Harbour",
       "detail_eyebrow": "THE WORK SCOPE",
       "detail_title": "Parts, stores and project equipment.",
       "detail_intro": "",
-      "card_image": "/assets/illustrations/svc-vessel-storeroom.webp",
-      "card_image_alt": "Packaged provisions on shelves in a ship’s storeroom"
+      "card_image": "/assets/illustrations/svc-supply-vessel-off-montrose.webp",
+      "card_image_alt": "An offshore supply vessel heading out to sea off the rocky coast of Montrose"
     },
     {
       "slug": "marine-services",
