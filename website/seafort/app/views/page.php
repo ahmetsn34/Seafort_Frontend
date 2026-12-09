@@ -38,7 +38,7 @@ site_header($page['title'],$route,$page['intro']);
 <?php else: ?>
     <a class="text-link light" href="#page-details"><?=in_array($slug,['about','values'],true)?'Explore Our Approach':'Explore the Scope'?></a>
 <?php endif; ?>
-</div><figure class="page-hero-photo"><img src="<?=h($image)?>" alt="<?=h($alt)?>" width="870" height="816" fetchpriority="high"><?php if($slug==='marmaris'): ?><figcaption class="location-credit">Turunç, Marmaris district · <a href="https://commons.wikimedia.org/wiki/File:Turunc_panorama.jpg" rel="noreferrer">Photo: Przemysław Jahr / Wikimedia Commons</a> · Public domain.</figcaption><?php endif; ?></figure></div></div></section>
+</div><figure class="page-hero-photo"><img src="<?=h($image)?>" alt="<?=h($alt)?>" width="870" height="816" fetchpriority="high"><?php if($slug==='marmaris' && $image==='/assets/illustrations/special-marmaris-harbour.webp'): ?><figcaption class="location-credit">Marmaris, Türkiye · <a href="/image-credits/#marmaris">Image credits</a></figcaption><?php endif; ?></figure></div></div></section>
 
 <?php if($slug==='services'): ?>
 <section class="section" id="page-details"><div class="wrap"><div class="section-intro"><div><p class="eyebrow"><?=h($page['detail_eyebrow'])?></p><h2><?=site_lines($page['detail_title'])?></h2></div><p class="section-description"><?=h($page['detail_intro'])?></p></div><div class="service-directory">

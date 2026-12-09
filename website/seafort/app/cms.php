@@ -137,6 +137,8 @@ function sf_post_editorial_media(array $post): array
     $id = $post['id'] ?? '';
     $default = $defaults[$id] ?? null;
     if (!$default) return $post;
+    require_once __DIR__ . '/photo-edition.php';
+    $post = sf_photo_edition('post:' . $id, $post);
     $originalNewsAlt = 'Illustrative underwater view from the Seafort archive; not an image of the Cape Town workshop';
     if ($id === 'imo-biofouling-20261104'
         && ($post['cover'] ?? '') === '/assets/project/underwater-hull-detail.webp'

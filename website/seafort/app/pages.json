@@ -26,17 +26,17 @@
         "label": "Discuss Your Project",
         "href": "/get-a-quote/"
       },
-      "cover": "/assets/field/fabrication-workshop-team.webp",
-      "cover_alt": "A worker beside fabricated steel equipment inside a workshop",
+      "cover": "/assets/illustrations/ed-forming-steel.webp",
+      "cover_alt": "A steel plate lies on the rollers of a forming machine in a shipyard workshop.",
       "editorial": {
-        "lead_image": "/assets/field/fabrication-workshop-team.webp",
-        "lead_image_alt": "A worker beside fabricated steel equipment inside a workshop",
+        "lead_image": "/assets/illustrations/ed-forming-steel.webp",
+        "lead_image_alt": "A steel plate lies on the rollers of a forming machine in a shipyard workshop.",
         "lead_caption": "Preparation in the workshop.",
-        "detail_image": "/assets/field/crew-at-onboard-location.webp",
-        "detail_image_alt": "A crew at work beside pipework and a large circular housing on board",
+        "detail_image": "/assets/illustrations/ed-engine-room-passage.webp",
+        "detail_image_alt": "A narrow walkway runs past machinery and pipework in a ship’s engine room.",
         "detail_caption": "Work at the onboard location.",
-        "wide_image": "/assets/field/crew-at-sheltered-workface.webp",
-        "wide_image_alt": "Crew members and equipment together in a sheltered work area",
+        "wide_image": "/assets/illustrations/ed-piping-work-platform.webp",
+        "wide_image_alt": "Workers wearing hard hats and harnesses stand beside a pipe on a scaffold platform.",
         "wide_caption": "People, equipment and access in the same work area.",
         "cta_eyebrow": "LET’S DISCUSS THE WORK",
         "cta_title": "Start with the scope.",
@@ -66,8 +66,8 @@
         "label": "Discuss Your Project",
         "href": "/get-a-quote/"
       },
-      "cover": "/assets/field/team-coordinating-onboard.webp",
-      "cover_alt": "Crew members working together inside a vessel compartment",
+      "cover": "/assets/illustrations/svc-shipyard-roundtable.webp",
+      "cover_alt": "Hard hats on the table during a discussion at a shipyard training centre",
       "detail_eyebrow": "OUR APPROACH",
       "detail_title": "The principles behind the work.",
       "detail_intro": ""
@@ -122,8 +122,8 @@
         "label": "Discuss Your Project",
         "href": "/get-a-quote/"
       },
-      "cover": "/assets/field/team-in-vessel-compartment.webp",
-      "cover_alt": "Two workers in protective clothing on a platform inside a vessel",
+      "cover": "/assets/illustrations/svc-onboard-motor-team.webp",
+      "cover_alt": "Three technicians move a motor inside a ship",
       "detail_eyebrow": "A COORDINATED WORKFORCE",
       "detail_title": "The right skills.\nA clear work scope.",
       "detail_intro": "From individual specialists to coordinated trade teams, personnel requirements are matched to the work, location and project schedule.",
@@ -191,8 +191,8 @@
         "label": "Discuss Your Project",
         "href": "/get-a-quote/"
       },
-      "cover": "/assets/project/marmaris-bay.webp",
-      "cover_alt": "Scenic view across Turunç bay in the Marmaris district, Turkey",
+      "cover": "/assets/illustrations/special-marmaris-harbour.webp",
+      "cover_alt": "Marmaris harbour and waterfront, with moored boats and hills behind the town",
       "detail_eyebrow": "OUR APPROACH",
       "detail_title": "Repair, coatings and onboard systems.",
       "detail_intro": ""
@@ -278,8 +278,8 @@
         "label": "Contact Recruitment",
         "href": "/team/"
       },
-      "cover": "/assets/field/onboard-team-portrait.webp",
-      "cover_alt": "Five team members in workwear on deck",
+      "cover": "/assets/illustrations/svc-engine-control-watch.webp",
+      "cover_alt": "An engineer on watch in a ferry’s engine control room",
       "detail_eyebrow": "THE WORK SCOPE",
       "detail_title": "Your experience. Your next role.",
       "detail_intro": ""
@@ -313,8 +313,8 @@
         "label": "Find Your Contact",
         "href": "/team/"
       },
-      "cover": "/assets/field/quayside-bow-at-sunset.webp",
-      "cover_alt": "A vessel alongside the quay in the evening light",
+      "cover": "/assets/illustrations/svc-drawings-and-caliper.webp",
+      "cover_alt": "Engineering drawings with a dial caliper and reference handbook",
       "detail_eyebrow": "THE WORK SCOPE",
       "detail_title": "The details that help us respond.",
       "detail_intro": ""
@@ -362,13 +362,13 @@
         "label": "Discuss Your Project",
         "href": "/get-a-quote/"
       },
-      "cover": "/assets/field/sheltered-welding-work.webp",
-      "cover_alt": "A welder working on a steel joint behind a protective screen",
+      "cover": "/assets/illustrations/svc-grinding-the-hull.webp",
+      "cover_alt": "Sparks fly as a shipyard worker grinds the hull",
       "detail_eyebrow": "THE WORK SCOPE",
       "detail_title": "From steel renewal to final coating.",
       "detail_intro": "",
-      "card_image": "/assets/field/steel-plate-work-on-deck.webp",
-      "card_image_alt": "A worker cutting a steel plate on deck"
+      "card_image": "/assets/illustrations/svc-hull-welding.webp",
+      "card_image_alt": "A welder seen through an opening in a steel hull"
     },
     {
       "slug": "marine-services-2",
@@ -409,13 +409,13 @@
         "label": "Discuss Your Project",
         "href": "/get-a-quote/"
       },
-      "cover": "/assets/field/underwater-hull-grilles.webp",
-      "cover_alt": "Two grilles photographed on the hull below the waterline",
+      "cover": "/assets/illustrations/svc-propeller-inspection.webp",
+      "cover_alt": "Two divers examine a boat propeller underwater",
       "detail_eyebrow": "THE WORK SCOPE",
       "detail_title": "Inspection, cleaning and repair below the waterline.",
       "detail_intro": "",
-      "card_image": "/assets/field/submerged-circular-hull-fitting.webp",
-      "card_image_alt": "A circular fitting photographed below the waterline"
+      "card_image": "/assets/illustrations/svc-cable-protection-inspection.webp",
+      "card_image_alt": "A diver inspects a concrete mat protecting a subsea cable"
     },
     {
       "slug": "ship-supply",
@@ -455,13 +455,13 @@
         "label": "Discuss Your Project",
         "href": "/get-a-quote/"
       },
-      "cover": "/assets/field/quayside-equipment-staging.webp",
-      "cover_alt": "Equipment frames and a vehicle beside a vessel at the quay",
+      "cover": "/assets/illustrations/svc-generators-staged.webp",
+      "cover_alt": "Diesel generators lined up on pallets inside a warehouse",
       "detail_eyebrow": "THE WORK SCOPE",
       "detail_title": "Parts, stores and project equipment.",
       "detail_intro": "",
-      "card_image": "/assets/field/yard-generator-unit.webp",
-      "card_image_alt": "An enclosed blue generator unit at the worksite"
+      "card_image": "/assets/illustrations/svc-vessel-storeroom.webp",
+      "card_image_alt": "Packaged provisions on shelves in a ship’s storeroom"
     },
     {
       "slug": "marine-services",
@@ -495,13 +495,13 @@
         "label": "Discuss Your Project",
         "href": "/get-a-quote/"
       },
-      "cover": "/assets/field/quayside-fabricated-support.webp",
-      "cover_alt": "A fabricated steel support on the quay with cranes in the background",
+      "cover": "/assets/illustrations/svc-marine-engine-installation.webp",
+      "cover_alt": "Workers position a replacement engine aboard a dredger",
       "detail_eyebrow": "THE WORK SCOPE",
       "detail_title": "Prepare ashore. Install on board.",
       "detail_intro": "",
-      "card_image": "/assets/field/flanged-pipework-on-deck.webp",
-      "card_image_alt": "A worker attending to a flanged pipe assembly on deck"
+      "card_image": "/assets/illustrations/svc-pipe-spool-workshop.webp",
+      "card_image_alt": "Fabrication equipment arranged in rows in a pipe workshop"
     },
     {
       "slug": "services",
@@ -530,8 +530,8 @@
         "label": "Discuss Your Project",
         "href": "/get-a-quote/"
       },
-      "cover": "/assets/field/vessel-superstructure-alongside.webp",
-      "cover_alt": "Decks, steelwork and scaffolding on a vessel alongside the quay",
+      "cover": "/assets/illustrations/svc-floating-dock-crane.webp",
+      "cover_alt": "A blue crane above vessels in a floating dry dock",
       "detail_eyebrow": "THE WORK SCOPE",
       "detail_title": "Find the right\nstarting point.",
       "detail_intro": "Choose a service to explore the activities and discuss the support you need."
@@ -541,8 +541,8 @@
       "title": "Rigging & Oilfield Support",
       "eyebrow": "OFFSHORE FIELD SUPPORT",
       "intro": "Rigging, equipment positioning and steelwork support for marine and oilfield projects, planned around the work area and the installation sequence.",
-      "cover": "/assets/field/circular-component-lift.webp",
-      "cover_alt": "A circular steel component suspended from lifting slings",
+      "cover": "/assets/illustrations/svc-offshore-construction-vessel.webp",
+      "cover_alt": "An offshore heavy-lift vessel seen from the side",
       "detail_eyebrow": "THE WORK IN THE FIELD",
       "detail_title": "Prepare. Position. Install.",
       "detail_intro": "The task starts with the component, the work location and the agreed lifting and installation arrangements.",
@@ -574,16 +574,16 @@
         "label": "Discuss Your Project",
         "href": "/get-a-quote/"
       },
-      "card_image": "/assets/field/quayside-mobile-crane.webp",
-      "card_image_alt": "A mobile crane set up in the yard beside the quay"
+      "card_image": "/assets/illustrations/svc-sling-lift.webp",
+      "card_image_alt": "A crane lifts a cylindrical component with slings"
     },
     {
       "slug": "shipyard-services",
       "title": "Shipyard Services",
       "eyebrow": "YARD PROJECT SUPPORT",
       "intro": "Trade teams and practical work support for shipyard repair, maintenance and installation projects.",
-      "cover": "/assets/field/quayside-cranes-work-area.webp",
-      "cover_alt": "Cranes, equipment and workers in a quayside work area",
+      "cover": "/assets/illustrations/svc-cargo-ship-in-dock.webp",
+      "cover_alt": "A cargo ship sits between the walls of a floating dry dock",
       "detail_eyebrow": "COORDINATED YARD WORK",
       "detail_title": "Different trades. One work sequence.",
       "detail_intro": "Steel, piping, access and coatings often share the same space. Planning the sequence helps the work move from preparation to completion.",
@@ -615,16 +615,16 @@
         "label": "Discuss Your Project",
         "href": "/get-a-quote/"
       },
-      "card_image": "/assets/field/shipyard-team-beam-work.webp",
-      "card_image_alt": "Workers standing beside steelwork on a vessel deck"
+      "card_image": "/assets/illustrations/svc-deck-scaffolding.webp",
+      "card_image_alt": "A worker dismantles scaffolding on a freshly painted deck"
     },
     {
       "slug": "ship-construction",
       "title": "Ship Construction Support",
       "eyebrow": "NEWBUILD PROJECTS",
       "intro": "Fabrication and installation support for ship construction projects, from prepared steel components to work carried out on board.",
-      "cover": "/assets/field/steel-stiffeners-fabrication.webp",
-      "cover_alt": "A row of triangular steel stiffeners set on a structural member",
+      "cover": "/assets/illustrations/svc-hull-block-assembly.webp",
+      "cover_alt": "Scaffolding surrounds a steel hull section under construction",
       "detail_eyebrow": "FROM DRAWING TO INSTALLATION",
       "detail_title": "Support for the build.",
       "detail_intro": "The scope is agreed around the shipyard programme, engineering drawings and the interfaces between production teams.",
@@ -656,16 +656,16 @@
         "label": "Discuss Your Project",
         "href": "/get-a-quote/"
       },
-      "card_image": "/assets/field/workshop-steel-framework.webp",
-      "card_image_alt": "Steel framework taking shape inside a fabrication workshop"
+      "card_image": "/assets/illustrations/svc-hull-panel-stiffeners.webp",
+      "card_image_alt": "Parallel steel stiffeners on a prefabricated hull panel"
     },
     {
       "slug": "sustainability",
       "title": "Sustainability",
       "eyebrow": "A PRACTICAL RESPONSIBILITY",
       "intro": "Thoughtful repair. Prepared teams. Care for the work environment.",
-      "cover": "/assets/field/offshore-deck-and-sea.webp",
-      "cover_alt": "View across an offshore deck and its helideck towards the sea",
+      "cover": "/assets/illustrations/ed-north-sea-platform.webp",
+      "cover_alt": "An offshore platform rises above the North Sea on steel legs.",
       "cta": {
         "label": "Discuss Your Project",
         "href": "/get-a-quote/"
@@ -688,8 +688,8 @@
               "title": "Repair with purpose",
               "body": "Consider repair and component renewal against the engineering scope, helping owners maintain existing marine assets.",
               "link_label": "Explore repair support",
-              "image": "/assets/field/repair-work-on-deck.webp",
-              "image_alt": "A worker grinding steel on a deck worksite after dark",
+              "image": "/assets/illustrations/ed-inspection-before-handover.webp",
+              "image_alt": "Three workers gather around a pipe weld being prepared for inspection.",
               "link_href": "/maintenance-repair/"
             },
             {
@@ -697,8 +697,8 @@
               "title": "Prepare people for the task",
               "body": "Bring the required trades, access arrangements and responsibilities into the work plan before activities begin.",
               "link_label": "Explore our workforce",
-              "image": "/assets/field/team-preparing-on-deck.webp",
-              "image_alt": "Crew in protective clothing preparing for work on an open deck",
+              "image": "/assets/illustrations/ed-deck-briefing.webp",
+              "image_alt": "A team in hard hats discusses ship maintenance on deck.",
               "link_href": "/manpower-team/"
             },
             {
@@ -706,8 +706,8 @@
               "title": "Make resources count",
               "body": "Plan material needs and consider housekeeping, containment and work residues alongside fabrication and coating activities.",
               "link_label": "See our field work",
-              "image": "/assets/field/access-gratings-ready.webp",
-              "image_alt": "Fabricated access gratings laid out together on a workshop floor",
+              "image": "/assets/illustrations/ed-plate-inventory.webp",
+              "image_alt": "Steel plates are stacked in even rows in an outdoor storage yard.",
               "link_href": "/projects/"
             }
           ]
@@ -717,8 +717,8 @@
           "title": "Build responsibility into the work sequence.",
           "body": "A clear scope connects preparation, execution and handover. Drawings, site conditions and the interfaces between trades help shape the plan. Environmental and safety arrangements are discussed with the vessel or shipyard organisation as part of that process.",
           "link_label": "Discuss your project",
-          "image": "/assets/field/access-for-onboard-work.webp",
-          "image_alt": "A worker on a scaffold platform beneath an onboard structure",
+          "image": "/assets/illustrations/ed-slipway-access.webp",
+          "image_alt": "Scaffolding runs along a ferry’s hull on a shipyard slipway.",
           "link_href": "/get-a-quote/"
         },
         "commitments": {

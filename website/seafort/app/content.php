@@ -62,7 +62,19 @@ function sf_content_snapshot(string $type, array $defaults, array $stored): arra
     if ($type === 'home' && ($content['fpu']['definition'] ?? null) === 'A Floating Production Unit (FPU) is an offshore platform that receives oil or gas from subsea wells and processes it at sea.') {
         $content['fpu']['definition'] = $defaults['fpu']['definition'];
     }
-    if ($type === 'home') $content = sf_photo_edition('home', $content);
+    if ($type === 'home') {
+        $content = sf_photo_edition('home', $content);
+        $oldProjectCopy = [
+            'description' => 'Photographs and project notes from marine and offshore work.',
+            'activities_intro' => 'Field photographs of steel repair, coating and installation work.',
+            'directory_intro' => 'Explore the work described and photographed by our team.',
+        ];
+        foreach ($oldProjectCopy as $field => $previous) {
+            if (($content['projects'][$field] ?? '') === $previous) {
+                $content['projects'][$field] = $defaults['projects'][$field];
+            }
+        }
+    }
     if ($type === 'pages') {
         foreach ($content['pages'] as &$page) {
             $page = sf_photo_edition('page:' . $page['slug'], $page);

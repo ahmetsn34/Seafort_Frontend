@@ -6,7 +6,7 @@ require_once __DIR__ . '/discovery.php';
 /** Metadata stays separate from visible copy; publication eligibility comes from discovery. */
 function sf_seo_defaults(): array
 {
-    return ['version'=>1, 'site_name'=>'Seafort', 'default_image'=>'/assets/archive/marine-worksite.webp', 'default_image_alt'=>'Vessels alongside a marine worksite', 'pages'=>[]];
+    return ['version'=>1, 'site_name'=>'Seafort', 'default_image'=>'/assets/illustrations/ed-floating-dock-rotterdam.webp', 'default_image_alt'=>'A dredger in a floating dock beneath shipyard cranes.', 'pages'=>[]];
 }
 
 function sf_seo_text(mixed $value, int $limit, bool $required=false): string
@@ -22,6 +22,10 @@ function sf_seo_public_routes(): array { return sf_discovery_entries(false); }
 function sf_seo_settings(): array
 {
     $defaults=sf_seo_defaults();$stored=sf_read_json('seo.json');
+    if (($stored['default_image'] ?? '') === '/assets/archive/marine-worksite.webp'
+        && in_array($stored['default_image_alt'] ?? '', ['', 'Vessels alongside a marine worksite'], true)) {
+        unset($stored['default_image'], $stored['default_image_alt']);
+    }
     foreach (['site_name','default_image','default_image_alt'] as $field) {
         if (is_string($stored[$field]??null)) $defaults[$field]=$stored[$field];
     }

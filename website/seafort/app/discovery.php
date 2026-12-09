@@ -71,6 +71,7 @@ function sf_discovery_entries(bool $includePreview=false): array
     $entries=[
         '/'=>$entry('home',(string)$home['meta']['title'],(string)$home['meta']['description'],$home),
         '/blog/'=>$entry('blog','Marine Operations Blog','Practical notes on vessel maintenance, underwater work and technical supply.',[],count($posts)>0),
+        '/image-credits/'=>$entry('page','Image credits','Sources and licences for the editorial images used on this website.',[],false),
         '/projects/'=>$entry('projects','Projects',$projects ? $home['projects']['description'] : $home['projects']['activities_intro'],[],!empty($projects) || !empty(sf_project_activities($home['projects']))),
         '/documents/'=>$entry('documents',$documentCopy['title'],$documentCopy['intro'],[],!empty($documents) || sf_brochure_entry('general') !== null),
         '/certificates/'=>$entry('certificates',$documentCopy['certificate_title'],$documentCopy['certificate_intro'],[],count(array_filter($documents,static fn(array $item):bool=>in_array($item['category']??'',['certificate','wps'],true)))>0),

@@ -1,0 +1,449 @@
+[
+  {
+    "id": "home",
+    "label": "Home",
+    "images": [
+      {
+        "title": "Dry docks Damen Shipyards Rotterdam-8243.jpg",
+        "credit": "© Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons)",
+        "source": "https://commons.wikimedia.org/wiki/File:Dry_docks_Damen_Shipyards_Rotterdam-8243.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "title": "A dock worker painting a ship's hull, Auckland - 0294.jpg",
+        "credit": "© Jorge Royan / http://www.royan.com.ar",
+        "source": "https://commons.wikimedia.org/wiki/File:A_dock_worker_painting_a_ship%27s_hull,_Auckland_-_0294.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "title": "Inside the workshop of the Baltic Shipyard 9.jpg",
+        "credit": "Birulik",
+        "source": "https://commons.wikimedia.org/wiki/File:Inside_the_workshop_of_the_Baltic_Shipyard_9.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "title": "Oil Platform Crew Transfer",
+        "credit": "GuavaTrain",
+        "source": "https://commons.wikimedia.org/wiki/File:Oil_Platform_Crew_Transfer.jpg",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "title": "Aaron Cohagan, a welder working aboard the nuclear-powered supercarrier USS John C. Stennis (CVN 74), grinds a door after welding it shut 140203-N-JJ801-022.jpg",
+        "credit": "MCSN Jose Holguin",
+        "source": "https://commons.wikimedia.org/wiki/File:Aaron_Cohagan,_a_welder_working_aboard_the_nuclear-powered_supercarrier_USS_John_C._Stennis_(CVN_74),_grinds_a_door_after_welding_it_shut_140203-N-JJ801-022.jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "title": "US Navy 101207-N-9643K-355 A NASSCO shipyard worker chips paint off the hull of the amphibious assault ship USS Bonhomme Richard (LHD 6).jpg",
+        "credit": "U.S. Navy photo by Chief Mass Communication Specialist Joe Kane",
+        "source": "https://commons.wikimedia.org/wiki/File:US_Navy_101207-N-9643K-355_A_NASSCO_shipyard_worker_chips_paint_off_the_hull_of_the_amphibious_assault_ship_USS_Bonhomme_Richard_(LHD_6).jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "title": "Elizabeth Engine Replacement (8246618719).jpg",
+        "credit": "Pamela K. Spaugy / U.S. Army Corps of Engineers, Norfolk District",
+        "source": "https://commons.wikimedia.org/wiki/File:Elizabeth_Engine_Replacement_(8246618719).jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "id": "about",
+    "label": "About Seafort",
+    "images": [
+      {
+        "title": "Inside the workshop of the Baltic Shipyard 6.jpg",
+        "credit": "Birulik",
+        "source": "https://commons.wikimedia.org/wiki/File:Inside_the_workshop_of_the_Baltic_Shipyard_6.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "title": "MEBA pic.JPG",
+        "credit": "FloridaForever",
+        "source": "https://commons.wikimedia.org/wiki/File:MEBA_pic.JPG",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "title": "Piping Installation in a Power Plant.jpg",
+        "credit": "Nicolás Adamo",
+        "source": "https://commons.wikimedia.org/wiki/File:Piping_Installation_in_a_Power_Plant.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "blog",
+    "label": "Blog",
+    "images": [
+      {
+        "title": "Zoom sur le biofouling d'une coque de bateau (Ifremer 00567-67892 - 43660)",
+        "credit": "Olivier Dugornay (Ifremer)",
+        "source": "https://commons.wikimedia.org/wiki/File:Zoom_sur_le_biofouling_d%27une_coque_de_bateau_(Ifremer_00567-67892_-_43660).jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "title": "Greased roller bearing and race 2013-07-22 10-12",
+        "credit": "SkyMWard",
+        "source": "https://commons.wikimedia.org/wiki/File:Greased_roller_bearing_and_race_2013-07-22_10-12.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "title": "Layers of rust succsessively flaking off the hull of the MV Rockeater P6090649",
+        "credit": "Pbsouthwood",
+        "source": "https://commons.wikimedia.org/wiki/File:Layers_of_rust_succsessively_flaking_off_the_hull_of_the_MV_Rockeater_P6090649.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "blog-essential-maintenance-tips-for-the-longevity-of-your-marine-vehicles",
+    "label": "Planning Structural and Corrosion Maintenance for Marine Assets",
+    "images": [
+      {
+        "title": "US Navy 110408-N-ZC343-274 NASSCO shipyard workers conduct final inspections of the hull of the amphibious assault ship USS Bonhomme Richard (LHD 6",
+        "credit": "Joe Kane / U.S. Navy",
+        "source": "https://commons.wikimedia.org/wiki/File:US_Navy_110408-N-ZC343-274_NASSCO_shipyard_workers_conduct_final_inspections_of_the_hull_of_the_amphibious_assault_ship_USS_Bonhomme_Richard_(LHD_6.jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "id": "blog-essential-ship-supply-services-for-seamless-maritime-operations",
+    "label": "What to Include in a Marine Technical Supply Request",
+    "images": [
+      {
+        "title": "Gray Marine Diesel Engine (14628970757)",
+        "credit": "Iain Cameron",
+        "source": "https://commons.wikimedia.org/wiki/File:Gray_Marine_Diesel_Engine_(14628970757).jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "id": "blog-imo-cape-town-workshop-biofouling-management-2026",
+    "label": "Cape Town Workshop Focuses on Responsible Hull Cleaning",
+    "images": [
+      {
+        "title": "Cleaning the hull 3",
+        "credit": "Stan Shebs",
+        "source": "https://commons.wikimedia.org/wiki/File:Cleaning_the_hull_3.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "careers",
+    "label": "Careers & Crewing",
+    "images": [
+      {
+        "title": "Engine room, ferry Bastø IV 01.JPG",
+        "credit": "Ulflarsen",
+        "source": "https://commons.wikimedia.org/wiki/File:Engine_room,_ferry_Bast%C3%B8_IV_01.JPG",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "get-a-quote",
+    "label": "Discuss Your Project",
+    "images": [
+      {
+        "title": "Engineering drawings with Machinery's Handbook.jpg",
+        "credit": "Benrobuck",
+        "source": "https://commons.wikimedia.org/wiki/File:Engineering_drawings_with_Machinery%27s_Handbook.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  },
+  {
+    "id": "maintenance-repair",
+    "label": "Maintenance & Repair",
+    "images": [
+      {
+        "title": "170511-N-GL340-010 (34446259072).jpg",
+        "credit": "Michael Feddersen / U.S. Navy",
+        "source": "https://commons.wikimedia.org/wiki/File:170511-N-GL340-010_(34446259072).jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "id": "manpower-team",
+    "label": "Manpower & Team",
+    "images": [
+      {
+        "title": "Flickr - Official U.S. Navy Imagery - Japanese civilian workers aboard USS George Washington move a motor to machinery repair shop..jpg",
+        "credit": "Cheng S. Yang / U.S. Navy",
+        "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Official_U.S._Navy_Imagery_-_Japanese_civilian_workers_aboard_USS_George_Washington_move_a_motor_to_machinery_repair_shop..jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "id": "marine-services-2",
+    "label": "Underwater Marine Services",
+    "images": [
+      {
+        "title": "US Navy 080724-N-3093M-001 Construction Mechanic 2nd Class Aaron Heldreth, assigned to Underwater Construction Team (UCT) 2, inspects a patrol boat's propeller with a member of the Saint Kitts Coast Guard.jpg",
+        "credit": "Andrew McKaskle / U.S. Navy",
+        "source": "https://commons.wikimedia.org/wiki/File:US_Navy_080724-N-3093M-001_Construction_Mechanic_2nd_Class_Aaron_Heldreth,_assigned_to_Underwater_Construction_Team_(UCT)_2,_inspects_a_patrol_boat%27s_propeller_with_a_member_of_the_Saint_Kitts_Coast_Guard.jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "id": "marine-services",
+    "label": "Marine Fabrication & Installation",
+    "images": [
+      {
+        "title": "Elizabeth Engine Replacement (8247685778).jpg",
+        "credit": "U.S. Army Corps of Engineers Norfolk District from United States",
+        "source": "https://commons.wikimedia.org/wiki/File:Elizabeth_Engine_Replacement_(8247685778).jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "id": "marmaris",
+    "label": "Marmaris",
+    "images": [
+      {
+        "title": "Marmaris harbor (aerial view), Muğla Province, southwest Turkey, Mediterranean",
+        "credit": "Mstyslav Chernov",
+        "source": "https://commons.wikimedia.org/wiki/File:Marmaris_harbor_(aerial_view),_Mu%C4%9Fla_Province,_southwest_Turkey,_Mediterranean.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "projects",
+    "label": "Projects",
+    "images": [
+      {
+        "title": "US Navy 020412-N-9421C-001 Sailor grinds",
+        "credit": "Kerryl Cacho / U.S. Navy",
+        "source": "https://commons.wikimedia.org/wiki/File:US_Navy_020412-N-9421C-001_Sailor_grinds.jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "title": "US Navy 111031-N-PE825-014 Workers from the Viktor Lenac shipyard apply red paint to the hull of the amphibious command ship USS Mount Whitney (LCC",
+        "credit": "Collin Turner / U.S. Navy",
+        "source": "https://commons.wikimedia.org/wiki/File:US_Navy_111031-N-PE825-014_Workers_from_the_Viktor_Lenac_shipyard_apply_red_paint_to_the_hull_of_the_amphibious_command_ship_USS_Mount_Whitney_(LCC.jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "title": "US Navy 070105-N-4519D-001 Employees of Northrop Grumman Newport News shipyard install new propellers on USS Carl Vinson (CVN 70) in dry dock in Newport News",
+        "credit": "Matthew Dewitt / U.S. Navy",
+        "source": "https://commons.wikimedia.org/wiki/File:US_Navy_070105-N-4519D-001_Employees_of_Northrop_Grumman_Newport_News_shipyard_install_new_propellers_on_USS_Carl_Vinson_(CVN_70)_in_dry_dock_in_Newport_News.jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "id": "rigging-oilfield",
+    "label": "Rigging & Oilfield Support",
+    "images": [
+      {
+        "title": "PIONEERING SPIRIT (22255762258).jpg",
+        "credit": "kees torn",
+        "source": "https://commons.wikimedia.org/wiki/File:PIONEERING_SPIRIT_(22255762258).jpg",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "id": "services",
+    "label": "Marine & Offshore Services",
+    "images": [
+      {
+        "title": "Netaman Shipyard Crane at Floating Dry Dock with Sunnhordland Lahesuu sadam Tallinn 21 September 2016.jpg",
+        "credit": "Pjotr Mahhonin",
+        "source": "https://commons.wikimedia.org/wiki/File:Netaman_Shipyard_Crane_at_Floating_Dry_Dock_with_Sunnhordland_Lahesuu_sadam_Tallinn_21_September_2016.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "title": "A civil service mariner welds aboard USS Mount Whitney at Shipyard in Rijeka, Croatia (33050289772).jpg",
+        "credit": "Michael Feddersen / U.S. Navy",
+        "source": "https://commons.wikimedia.org/wiki/File:A_civil_service_mariner_welds_aboard_USS_Mount_Whitney_at_Shipyard_in_Rijeka,_Croatia_(33050289772).jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "title": "Site hydrolien Paimpol-Bréhat - Plongée autour du matelas en béton lesté du câble électrique sous-marin (point D) (Ifremer 00735-84668 - 40108).jpg",
+        "credit": "Olivier Dugornay (Ifremer)",
+        "source": "https://commons.wikimedia.org/wiki/File:Site_hydrolien_Paimpol-Br%C3%A9hat_-_Plong%C3%A9e_autour_du_matelas_en_b%C3%A9ton_lest%C3%A9_du_c%C3%A2ble_%C3%A9lectrique_sous-marin_(point_D)_(Ifremer_00735-84668_-_40108).jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "title": "GAMBUZA.jpg",
+        "credit": "Vibi",
+        "source": "https://commons.wikimedia.org/wiki/File:GAMBUZA.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "title": "Typical Pipe Spool Workshop.jpg",
+        "credit": "Belle Tong",
+        "source": "https://commons.wikimedia.org/wiki/File:Typical_Pipe_Spool_Workshop.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "title": "Brosen flat section hull.jpg",
+        "credit": "Brosen",
+        "source": "https://commons.wikimedia.org/wiki/File:Brosen_flat_section_hull.jpg",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
+      },
+      {
+        "title": "0 DSC6072-stropovka.jpg",
+        "credit": "Сергей Подоляк / Sergey Podolyak",
+        "source": "https://commons.wikimedia.org/wiki/File:0_DSC6072-stropovka.jpg",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "title": "Flickr - Official U.S. Navy Imagery - A shipyard worker removes scaffolding and tools from the newly repainted well deck aboard USS Bonhomme Richard.jpg",
+        "credit": "Joe Kane / U.S. Navy",
+        "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Official_U.S._Navy_Imagery_-_A_shipyard_worker_removes_scaffolding_and_tools_from_the_newly_repainted_well_deck_aboard_USS_Bonhomme_Richard.jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "id": "ship-construction",
+    "label": "Ship Construction Support",
+    "images": [
+      {
+        "title": "Brosen hull section.jpg",
+        "credit": "Brosen",
+        "source": "https://commons.wikimedia.org/wiki/File:Brosen_hull_section.jpg",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
+      }
+    ]
+  },
+  {
+    "id": "ship-supply",
+    "label": "Ship Supply & Rental",
+    "images": [
+      {
+        "title": "Diesel Generators.jpg",
+        "credit": "Aurora Generators",
+        "source": "https://commons.wikimedia.org/wiki/File:Diesel_Generators.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "id": "shipyard-services",
+    "label": "Shipyard Services",
+    "images": [
+      {
+        "title": "A port bow view of the cargo ship SS MORMAC SEA in a floating dry dock at Norfolk Shipbuilding and Dry Dock Corporation. The MORMAC SEA is undergoing conversion and will become a Mi - DPLA - 121eea5aa674ca4e64c81092791515a0.jpeg",
+        "credit": "Don S. Montgomery / U.S. Navy",
+        "source": "https://commons.wikimedia.org/wiki/File:A_port_bow_view_of_the_cargo_ship_SS_MORMAC_SEA_in_a_floating_dry_dock_at_Norfolk_Shipbuilding_and_Dry_Dock_Corporation._The_MORMAC_SEA_is_undergoing_conversion_and_will_become_a_Mi_-_DPLA_-_121eea5aa674ca4e64c81092791515a0.jpeg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "id": "sustainability",
+    "label": "Sustainability",
+    "images": [
+      {
+        "title": "Unocol Oil Production Platform P9 Horizon North Sea.jpg",
+        "credit": "ImagePerson",
+        "source": "https://commons.wikimedia.org/wiki/File:Unocol_Oil_Production_Platform_P9_Horizon_North_Sea.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "title": "Pearl Harbor Naval Shipyard Supports AUKUS Submarine Maintenance (10091681).jpg",
+        "credit": "U.S. Navy photo by Trice Denny",
+        "source": "https://commons.wikimedia.org/wiki/File:Pearl_Harbor_Naval_Shipyard_Supports_AUKUS_Submarine_Maintenance_(10091681).jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "title": "US Navy 071107-N-4399G-026 William H. Ryzewic, U.S. Pacific Fleet deputy chief of staff for fleet maintenance, discusses ship maintenance procedures and responsibilities with Capt. David A. Lausman, commanding officer of USS Bl.jpg",
+        "credit": "U.S. Navy photo by Mass Communication Specialist 3rd Class Charles T. Green",
+        "source": "https://commons.wikimedia.org/wiki/File:US_Navy_071107-N-4399G-026_William_H._Ryzewic,_U.S._Pacific_Fleet_deputy_chief_of_staff_for_fleet_maintenance,_discusses_ship_maintenance_procedures_and_responsibilities_with_Capt._David_A._Lausman,_commanding_officer_of_USS_Bl.jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "title": "Industrial steel plates stacked near Thurcroft - geograph.org.uk - 3226350.jpg",
+        "credit": "Industrial steel plates stacked near Thurcroft by Neil Theasby",
+        "source": "https://commons.wikimedia.org/wiki/File:Industrial_steel_plates_stacked_near_Thurcroft_-_geograph.org.uk_-_3226350.jpg",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "title": "Missunde III (ship, 2023) 03.jpg",
+        "credit": "Georgfotoart",
+        "source": "https://commons.wikimedia.org/wiki/File:Missunde_III_(ship,_2023)_03.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "values",
+    "label": "Our Values",
+    "images": [
+      {
+        "title": "Governor Wolf Visits Philly Shipyard Apprentice Training Academy on Jobs That Pay Tour - 34191161794.jpg",
+        "credit": "governortomwolf",
+        "source": "https://commons.wikimedia.org/wiki/File:Governor_Wolf_Visits_Philly_Shipyard_Apprentice_Training_Academy_on_Jobs_That_Pay_Tour_-_34191161794.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "id": "ege-derin",
+    "label": "EGE DERİN",
+    "images": [
+      {
+        "title": "Inspection du sondeur sous la coque de la Thalassa dans le port de Brest (Ifremer 00567-67907 - 24981)",
+        "credit": "Olivier Dugornay / Ifremer",
+        "source": "https://commons.wikimedia.org/wiki/File:Inspection_du_sondeur_sous_la_coque_de_la_Thalassa_dans_le_port_de_Brest_(Ifremer_00567-67907_-_24981).jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  }
+]

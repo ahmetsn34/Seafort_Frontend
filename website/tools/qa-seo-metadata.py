@@ -62,7 +62,9 @@ with tempfile.TemporaryDirectory(prefix="seafort-seo-qa-") as temporary:
     shutil.copytree(SOURCE / "public_html/admin", public / "admin")
     shutil.copy2(SOURCE / "public_html/index.php", public / "index.php")
     shutil.copy2(SOURCE / "tools/router.php", root / "tools/router.php")
-    for asset in ["archive/marine-worksite.webp", "logo-dark.png"]:
+    slide = json.loads((private / "seed/slides.json").read_text(encoding="utf-8"))["items"][0]
+    cover, cover_alt = slide["cover"], slide["cover_alt"]
+    for asset in [cover.removeprefix("/assets/"), "logo-dark.png"]:
         target = public / "assets" / asset
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(SOURCE / "public_html/assets" / asset, target)
@@ -79,7 +81,8 @@ with tempfile.TemporaryDirectory(prefix="seafort-seo-qa-") as temporary:
         return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in storage.glob("*.json")}
 
     configure()
-    article = {"id": "seo-article", "slug": "repair-planning", "title": "Repair planning", "excerpt": "Preparing a repair scope before work begins.", "body": "A fixture article for this isolated technical test.", "category": "Maintenance", "status": "published", "cover": "/assets/archive/marine-worksite.webp", "published_at": "2026-11-01T10:00:00+00:00", "updated_at": "2026-11-02T11:00:00+00:00"}
+    article = {"id": "seo-article", "slug": "repair-planning", "title": "Repair planning", "excerpt": "Preparing a repair scope before work begins.", "body": "A fixture article for this isolated technical test.", "category": "Maintenance", "status": "published", "cover": cover, "cover_alt": cover_alt, "published_at": "2026-11-01T10:00:00+00:00", "updated_at": "2026-11-02T11:00:00+00:00"}
+    write("seo.json", {"default_image": "/assets/archive/marine-worksite.webp", "default_image_alt": "Vessels alongside a marine worksite"})
     write("posts.json", {"posts": [article, dict(article, id="draft-article", slug="draft-article", title="PRIVATE DRAFT ARTICLE", status="draft")]})
     write("projects.json", {"items": [{"id": "draft-case", "slug": "draft-case", "title": "PRIVATE CASE TITLE", "status": "draft"}]})
     write("settings.json", {"email": "contact@seafortservice.com"})
@@ -122,7 +125,8 @@ with tempfile.TemporaryDirectory(prefix="seafort-seo-qa-") as temporary:
         check(organization["name"] == "Seafort Denizcilik A.Ş." and organization["email"] == "contact@seafortservice.com", "Organization identity wrong")
         check("address" not in organization and "telephone" not in organization and "aggregateRating" not in organization, "Unverified organization facts")
         check(not any("/share/" in url for url in organization.get("sameAs", [])), "Share URL misrepresented as corporate profile")
-        check(meta(body, "og:image", "property") == "https://seafortservice.com/assets/archive/marine-worksite.webp", "Sharing image not absolute")
+        check(meta(body, "og:image", "property") == "https://seafortservice.com" + cover, "Sharing image must use the current photo and an absolute URL")
+        check(meta(body, "og:image:alt", "property") == cover_alt, "Sharing image description does not match the photo")
         check(meta(body, "twitter:card") == "summary_large_image", "Sharing card missing")
         _, forged, _ = request("/", host="untrusted.example")
         check('rel="canonical" href="https://seafortservice.com/"' in forged and "untrusted.example" not in forged, "Canonical origin reflects request host")
@@ -161,7 +165,7 @@ with tempfile.TemporaryDirectory(prefix="seafort-seo-qa-") as temporary:
         check(status == 200 and before == snapshot() and "PRIVATE CASE TITLE" not in editor, "SEO GET mutation/private route leak")
         csrf = re.search(r'name="csrf" value="([a-f0-9]+)"', editor).group(1)
         revision = re.search(r'name="revision" value="([a-f0-9]+)"', editor).group(1)
-        fields = {"action": "save", "route": "/maintenance-repair/", "site_name": "Seafort", "default_image": "/assets/archive/marine-worksite.webp", "default_image_alt": "Marine worksite", "title": "Marine steel repair", "description": "Steel renewal, protective coatings and piping work for vessels and offshore assets.", "image": "", "image_alt": "", "revision": revision, "csrf": csrf}
+        fields = {"action": "save", "route": "/maintenance-repair/", "site_name": "Seafort", "default_image": cover, "default_image_alt": cover_alt, "title": "Marine steel repair", "description": "Steel renewal, protective coatings and piping work for vessels and offshore assets.", "image": "", "image_alt": "", "revision": revision, "csrf": csrf}
         for changed in [{"csrf": "invalid"}, {"route": "/admin/"}, {"route": "/projects/draft-case/"}, {"image": "https://untrusted.example/a.jpg"}, {"revision": "stale"}, {"title": "x" * 121}]:
             status, _, _ = request("/admin/seo.php", dict(fields, **changed))
             check(status == 400 and before == snapshot(), "Invalid SEO update mutated data: " + str(changed))

@@ -197,7 +197,7 @@ function sf_reference_save_configuration(array $input,string $revision): void
 function sf_reference_custom_page(string $slug,bool $allowPreview=false): ?array
 {
     if ($slug!=='ege-derin') return null;
-    $page=sf_reference_data()['custom_page'];
+    $page=sf_photo_edition('custom:ege-derin', sf_reference_data()['custom_page']);
     $fields=array_intersect_key($page,array_flip(['title','intro','body','cover','cover_alt','role']));
     if (sf_reference_custom_ready($page)) return ['slug'=>'ege-derin','preview_placeholder'=>false]+$fields;
     if (!$allowPreview) return null;
@@ -207,8 +207,8 @@ function sf_reference_custom_page(string $slug,bool $allowPreview=false): ?array
         'intro'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
         'body'=>"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae arcu quis mauris luctus posuere. Sed dignissim, justo eget tempor facilisis, neque lectus volutpat eros.\n\nUt enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.\n\nAenean sit amet erat sed nibh porttitor aliquet. Curabitur vitae magna non erat posuere tristique. Donec commodo sapien at enim consequat, non dictum nisl fermentum.",
         'role'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae arcu quis mauris luctus posuere.',
-        'cover'=>'/assets/project/underwater-hull-detail.webp',
-        'cover_alt'=>'Illustrative underwater image from the Seafort media archive',
+        'cover'=>'/assets/illustrations/special-divers-inspecting-hull-equipment.webp',
+        'cover_alt'=>'Two divers illuminate equipment beneath the hull of a research vessel',
     ];
     foreach($fallback as $key=>$value) if(($fields[$key]??'')==='')$fields[$key]=$value;
     return ['slug'=>'ege-derin','preview_placeholder'=>true]+$fields;

@@ -1,4 +1,12 @@
 /* The navigation occupies its own row above the document library. */
+.image-credits { max-width: 72rem; overflow-wrap: anywhere; }
+.image-credits > p { max-width: 70ch; margin: 0 0 2rem; }
+.image-credit-group { padding: 1.4rem 0; border-top: 1px solid #dce5eb; scroll-margin-top: 7rem; }
+.image-credit-group h2 { margin: 0 0 .9rem; font-size: 1.45rem; }
+.image-credit-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.image-credit-group li { line-height: 1.45; }
+.image-credit-group li span { display: block; margin-top: .25rem; color: #526b79; }
+.image-credit-group a { text-decoration: underline; text-underline-offset: .15em; }
 .document-library .site-header {
     position: sticky;
     top: 0;

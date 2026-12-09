@@ -152,12 +152,14 @@ with tempfile.TemporaryDirectory(prefix="seafort-discovery-qa-") as temporary:
         check(paths == "/blog/?page=2", "Valid second archive pages need their own canonical")
         check(json.loads(cli("$_GET=['page'=>'2','q'=>'fixture'];echo json_encode(sf_discovery_canonical_path('/blog/'));")) == "/blog/", "Filtered archive canonical must remain clean")
 
-        image = Path("archive/steel-finishing.webp")
+        activities = json.loads((private / "seed/home.json").read_text(encoding="utf-8"))["projects"]["activities"]
+        image = Path(activities[0]["image"].removeprefix("/assets/"))
         (public / "assets" / image.parent).mkdir(parents=True, exist_ok=True)
         shutil.copy2(SOURCE / "public_html/assets" / image, public / "assets" / image)
-        check(origin + "/projects/" in sitemap()[0], "A public field portfolio must be discoverable without inventing a project")
+        check(origin + "/projects/" in sitemap()[0], "Project activities with images must be discoverable")
         photo_page = request("/projects/")[1]
-        check('alt="Worker grinding steelwork from scaffold access"' in photo_page and 'src="/assets/archive/hull-coating.webp"' not in photo_page, "Render only available activity photographs")
+        check(f'src="{activities[0]["image"]}"' in photo_page and f'alt="{activities[0]["image_alt"]}"' in photo_page, "The available activity photo must render with its matching description")
+        check(all(f'src="{activity["image"]}"' not in photo_page for activity in activities[1:]), "Unavailable activity photos must be omitted")
 
         (storage / "brochures").mkdir()
         general = "a" * 32 + ".pdf"

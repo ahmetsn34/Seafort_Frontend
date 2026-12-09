@@ -28,15 +28,15 @@ function site_social_icon(string $platform): string {
 
 function site_image(string $key): array {
     $images = [
-        'hero' => ['archive/marine-worksite.webp', 'Vessels alongside a marine worksite'],
-        'steel' => ['archive/internal-welding.webp', 'Welder working on an internal steel structure'],
-        'coatings' => ['archive/local-coating.webp', 'Coating work from scaffold access on an offshore structure'],
-        'installation' => ['archive/installation-lifting.webp', 'Crane handling of a fabricated steel assembly'],
-        'team' => ['archive/site-team.webp', 'Personnel coordinating work in a marine work area'],
-        'underwater' => ['project/underwater-hull-detail.webp', 'Underwater view of a vessel hull opening and surrounding surface'],
-        'reference-steel' => ['archive/plate-preparation.webp', 'Steel plate preparation with cutting equipment on deck'],
-        'reference-coatings' => ['archive/roller-coating.webp', 'Worker applying coating with a roller on a vessel structure'],
-        'reference-installation' => ['archive/module-handling.webp', 'A suspended marine component being handled by cranes'],
+        'hero' => ['illustrations/ed-floating-dock-rotterdam.webp', 'A dredger in a floating dock beneath shipyard cranes.'],
+        'steel' => ['illustrations/svc-hull-welding.webp', 'A welder seen through an opening in a steel hull'],
+        'coatings' => ['illustrations/ed-blue-hull-coating.webp', 'A worker paints a ship’s bow blue from a platform at the waterline.'],
+        'installation' => ['illustrations/ed-machinery-lowering.webp', 'A worker guides a suspended diesel engine into a vessel’s engine room.'],
+        'team' => ['illustrations/svc-onboard-motor-team.webp', 'Three technicians move a motor inside a ship'],
+        'underwater' => ['illustrations/special-divers-inspecting-hull-equipment.webp', 'Two divers illuminate equipment beneath the hull of a research vessel'],
+        'reference-steel' => ['illustrations/special-grinding-an-onboard-bulkhead.webp', 'A worker grinds a steel bulkhead as a second worker stands by with a fire extinguisher'],
+        'reference-coatings' => ['illustrations/special-painting-the-lower-hull.webp', 'Red coating being applied to the lower hull of a ship in dry dock'],
+        'reference-installation' => ['illustrations/special-propeller-fit-up.webp', 'Technicians on a raised platform positioning a ship’s propeller in dry dock'],
     ];
     return $images[$key] ?? $images['steel'];
 }
@@ -57,7 +57,7 @@ function site_nav_group(string $id, string $label, array $links, string $route, 
 function site_header(string $title, string $route, string $description = '', array $seoContext = []): void {
     global $siteConfig;
     $home = $route === '/';
-    $documentLibrary = in_array($route, ['/documents/', '/certificates/'], true);
+    $documentLibrary = in_array($route, ['/documents/', '/certificates/', '/image-credits/'], true);
     $seo = sf_seo_document($title,$route,$description,$siteConfig,$seoContext);
     $indexable = $seo['indexable'];
     $canonical = $seo['canonical'];
@@ -97,12 +97,12 @@ function site_header(string $title, string $route, string $description = '', arr
 <link rel="apple-touch-icon" href="/assets/icons/seafort-180.png" sizes="180x180">
 <link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/fonts/fonts.css'))?>"><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/site.css'))?>"><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/pages.css'))?>"><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/directory.css'))?>"><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/updates.css'))?>">
 <?php if($home): ?><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/slider.css'))?>"><?php endif; ?>
-<?php if ($home): $firstSlides=sf_collection('slides',true);$preloadCover=sf_cover_url((string)($firstSlides[0]['cover'] ?? '/assets/hero.png')) ?: '/assets/hero.png'; ?><link rel="preload" href="<?=h($preloadCover)?>" as="image"><?php endif; ?>
+<?php if ($home): $firstSlides=sf_collection('slides',true);$preloadCover=sf_cover_url((string)($firstSlides[0]['cover'] ?? '/assets/illustrations/ed-floating-dock-rotterdam.webp')) ?: '/assets/illustrations/ed-floating-dock-rotterdam.webp'; ?><link rel="preload" href="<?=h($preloadCover)?>" as="image"><?php endif; ?>
 <link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/refresh.css'))?>"><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/fonts/brand-fonts.css'))?>"><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/expansion.css'))?>">
 <link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/refinements.css'))?>"><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/chrome-20261117.css'))?>"><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/interiors-20261117.css'))?>">
 <?php if($home || in_array($route,['/references/','/ege-derin/','/certificates/'],true)): ?><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/references.css'))?>"><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/references-20261117.css'))?>"><?php endif; ?>
 <?php if(str_starts_with($route,'/projects/')): ?><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/cases.css'))?>"><?php endif; ?>
-<?php if(in_array($route,['/documents/','/certificates/','/sustainability/'],true)): ?><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/documents.css'))?>"><?php endif; ?>
+<?php if($documentLibrary || $route==='/sustainability/'): ?><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/documents.css'))?>"><?php endif; ?>
 <?php if($route==='/sustainability/'): ?><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/sustainability.css'))?>"><?php endif; ?>
 <?php if(in_array($route,['/get-a-quote/','/careers/'],true)): ?><link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/forms.css'))?>"><?php endif; ?>
 <link rel="stylesheet" href="<?=sf_escape(sf_asset_url('/assets/header-20261119.css'))?>">
@@ -135,7 +135,7 @@ function site_footer(): void { global $siteConfig; ?>
 <?php $socialLabels=['linkedin'=>'LinkedIn','instagram'=>'Instagram','youtube'=>'YouTube','facebook'=>'Facebook'];$socialLinks=[];foreach($socialLabels as $platform=>$label){try{$url=sf_social_link($platform,(string)($siteConfig['social'][$platform.'_url']??''));if($url!=='')$socialLinks[]=[$platform,$label,$url];}catch(InvalidArgumentException $e){}} if($socialLinks): ?><nav class="footer-social" aria-label="Social media"><?php foreach($socialLinks as [$platform,$label,$url]): ?><a href="<?=h($url)?>" target="_blank" rel="noopener noreferrer" data-no-translate aria-label="<?=h($label)?> (opens in a new tab)"><?=site_social_icon($platform)?><span class="sr-only"><?=h($label)?></span></a><?php endforeach; ?></nav><?php endif; ?></div>
 <nav class="footer-links" aria-label="Services and projects"><h2>Our Work</h2><a href="/services/">Our Services</a><a href="/projects/">Projects</a><a href="/references/"><?=h($siteConfig['navigation']['references_label']??'References')?></a><a href="/manpower-team/">Manpower &amp; Team</a><a href="/get-a-quote/">Get a Quote</a></nav>
 <nav class="footer-links" aria-label="Company"><h2>Company</h2><a href="/about/">About Seafort</a><a href="/values/">Our Values</a><a href="/sustainability/">Sustainability</a><a href="/marmaris/">Marmaris</a><a href="/careers/">Careers</a><a href="/blog/">Blog</a><a href="/documents/">Documents</a><a href="/certificates/"><?=h($siteConfig['navigation']['certificates_label']??'Certificates')?></a><?php if(sf_reference_custom_page('ege-derin',!$siteConfig['indexable'])): ?><a href="/ege-derin/"><?=h($siteConfig['navigation']['ege_derin_label']??'EGE DERİN')?></a><?php endif; ?><a href="/contact/">Contact</a></nav>
-</div><div class="footer-bottom"><p>© <?=date('Y')?> <?=h($siteConfig['company'])?> All rights reserved.</p><div class="footer-utility"><a href="/admin/">Content administration</a><a href="#top">Back to top</a></div></div></div></footer>
+</div><div class="footer-bottom"><p>© <?=date('Y')?> <?=h($siteConfig['company'])?> All rights reserved.</p><div class="footer-utility"><a href="/image-credits/">Image credits</a><a href="/admin/">Content administration</a><a href="#top">Back to top</a></div></div></div></footer>
 <?php $wa=$siteConfig['whatsapp']??[];$waNumber=preg_replace('/[\s()+-]/','',(string)($wa['number']??''));if(preg_match('/\A[1-9][0-9]{7,14}\z/D',$waNumber)): ?><a class="whatsapp-tab" href="https://wa.me/<?=h($waNumber)?>?text=<?=rawurlencode((string)($wa['message']??''))?>" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8 8.7 8.7 0 0 1-3.6-.8L4 20l1.3-4.4A8 8 0 1 1 20 11.5Z"/><path d="M8.5 7.5c.2-.4 1-.4 1.2 0l.7 1.6c.1.3-.4.8-.7 1 .6 1.4 1.6 2.4 3 3 .2-.3.7-.8 1-.7l1.6.7c.4.2.4 1 0 1.2-1.6 1-3.8-.3-5.1-1.6S7.5 9.1 8.5 7.5Z"/></svg><span><?=h($wa['label']?:'WhatsApp support')?></span></a><?php endif; ?>
 <script src="<?=sf_escape(sf_asset_url('/assets/site.js'))?>"></script><script src="<?=sf_escape(sf_asset_url('/assets/forms.js'))?>"></script><script src="<?=sf_escape(sf_asset_url('/assets/slider.js'))?>"></script><script src="<?=sf_escape(sf_asset_url('/assets/languages.js'))?>"></script></body></html>
 <?php }

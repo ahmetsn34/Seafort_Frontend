@@ -44,6 +44,7 @@ if ($route === '/blog/') { require __DIR__.'/../seafort/app/views/blog.php'; exi
 if ($route === '/references/') { require __DIR__.'/../seafort/app/views/references-page.php'; exit; }
 if ($route === '/certificates/') { require __DIR__.'/../seafort/app/views/certificates.php'; exit; }
 if ($route === '/documents/') { require __DIR__.'/../seafort/app/views/documents.php'; exit; }
+if ($route === '/image-credits/') { require __DIR__.'/../seafort/app/views/image-credits.php'; exit; }
 if (preg_match('~^/documents/([a-f0-9]{32})/download/$~D',$route,$match)) { sf_documents_download($match[1]); }
 if($route==='/ege-derin/'){
     $customPage=sf_reference_custom_page('ege-derin',!$siteConfig['indexable']);

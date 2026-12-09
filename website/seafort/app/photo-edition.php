@@ -18,7 +18,8 @@ function sf_photo_edition(string $recordKey, array $record): array
             $parent = &$parent[$segment];
         }
         $alt = $field . '_alt';
-        if ([$parent[$field] ?? null, $parent[$alt] ?? null] !== $edition['before']) continue;
+        $saved = [$parent[$field] ?? null, $parent[$alt] ?? null];
+        if ($saved !== $edition['before'] && !in_array($saved, $edition['also_before'] ?? [], true)) continue;
         [$image, $description] = $edition['after'];
         if (sf_cover_url($image) === '') continue;
         $parent[$field] = $image;

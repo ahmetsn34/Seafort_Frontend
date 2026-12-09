@@ -4,8 +4,8 @@ $heroSlides = sf_collection('slides', true);
 if (!$heroSlides) {
     $heroSlides = [[
         'title' => 'Marine repair. Offshore support.',
-        'cover' => '/assets/project/marine-offshore-worksite.webp',
-        'cover_alt' => 'Offshore vessel alongside a worksite with scaffolding, equipment and personnel',
+        'cover' => '/assets/illustrations/ed-floating-dock-rotterdam.webp',
+        'cover_alt' => 'A dredger in a floating dock beneath shipyard cranes.',
     ]];
 }
 $heroSlideCount = count($heroSlides);
@@ -14,7 +14,7 @@ $meta = $homeContent['meta'];
 <section class="hero-carousel" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Seafort services" tabindex="0">
     <div class="carousel-stage">
         <?php foreach ($heroSlides as $slideIndex => $heroSlide):
-            $cover = sf_cover_url((string)($heroSlide['cover'] ?? '')) ?: '/assets/project/marine-offshore-worksite.webp';
+            $cover = sf_cover_url((string)($heroSlide['cover'] ?? '')) ?: '/assets/illustrations/ed-floating-dock-rotterdam.webp';
         ?>
         <div class="carousel-slide" data-slide role="group" aria-roledescription="slide" aria-label="<?=h((string)($slideIndex + 1))?> of <?=h((string)$heroSlideCount)?>" <?=$slideIndex > 0 ? 'hidden inert' : ''?>>
             <img class="carousel-image" src="<?=h($cover)?>" width="1680" height="1077" alt="<?=h($heroSlide['cover_alt'] ?? '')?>" <?=$slideIndex === 0 ? 'fetchpriority="high"' : 'loading="lazy" fetchpriority="low"'?>>
