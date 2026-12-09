@@ -117,7 +117,7 @@ with tempfile.TemporaryDirectory(prefix="seafort-mail-fallback-qa-") as temporar
         for path, recipient, label in [("/get-a-quote/", "contact@seafortservice.com", "Email your project details"), ("/careers/", "careers@seafortservice.com", "Email your CV")]:
             status, html, headers = request(path)
             panel = contact(html)
-            check(status == 200 and label in panel and 'mailto:' + urllib.parse.quote(recipient, safe="") in panel, "Production fallback must use the right email link")
+            check(status == 200 and label in panel and 'mailto:' + urllib.parse.quote(recipient, safe="@") in panel, "Production fallback must use the right email link")
             check('id="enquiry-form"' not in panel and 'type="file"' not in panel and "Preview mode." not in panel and "Thank you for getting in touch." not in panel, "Production fallback must not render a form or success")
             check("Set-Cookie" not in headers, "Fallback GET must not start a form session")
             check("Use the application form on this page" not in panel and "Use the project enquiry form on this page" not in panel, "Known seeded form directions must adapt to email")
@@ -151,7 +151,7 @@ with tempfile.TemporaryDirectory(prefix="seafort-mail-fallback-qa-") as temporar
         for path, recipient in [("/get-a-quote/", "custom?tag@example.test"), ("/careers/", "crew#team@example.test")]:
             _, html, _ = request(path)
             panel = contact(html)
-            check('mailto:' + urllib.parse.quote(recipient, safe="") in panel and recipient.replace("&", "&amp;") in panel, "Custom recipients must remain distinct and URI-encoded")
+            check('mailto:' + urllib.parse.quote(recipient, safe="@") in panel and recipient.replace("&", "&amp;") in panel, "Custom recipients must remain distinct and URI-encoded")
         check("OWNER EMAIL TITLE" in request("/get-a-quote/")[1], "Owner fallback copy must render")
         for invalid in ["", "invalid-address", "injected@example.test\r\nBcc:other@example.test"]:
             settings["forms"]["quote"]["recipient"] = invalid

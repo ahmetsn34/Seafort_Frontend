@@ -41,7 +41,7 @@ with tempfile.TemporaryDirectory(prefix="seafort-upgrade-qa-") as temporary:
     shutil.copytree(SOURCE / "seafort/app", private / "app", ignore=shutil.ignore_patterns("config.php"))
     shutil.copytree(SOURCE / "seafort/seed", private / "seed")
     shutil.copytree(SOURCE / "seafort/bin", private / "bin")
-    for name in ["index.php", "upgrades.php"]:
+    for name in ["index.php", "upgrades.php", "manage.php"]:
         shutil.copy2(SOURCE / "public_html/admin" / name, public / "admin" / name)
     config = private / "app/config.php"
     config.write_text("<?php return ['indexable'=>false];", encoding="utf-8")
@@ -156,6 +156,25 @@ with tempfile.TemporaryDirectory(prefix="seafort-upgrade-qa-") as temporary:
             subprocess.run([PHP, str(private / "bin" / command)], env=environment, check=True, capture_output=True)
         check(before == snapshot(), "CLI wrappers no longer idempotent")
         check(all((storage / name).read_bytes() == data for name, data in protected.items()), "Protected data changed")
+        # The normal project editor posts six gallery rows even for a legacy body-only project.
+        image = "/assets/archive/steel-finishing.webp"
+        (public / "assets/archive").mkdir(parents=True)
+        shutil.copyfile(SOURCE / "public_html" / image[1:], public / image[1:])
+        project_file = storage / "projects.json"
+        legacy = {"id": "0" * 24, "slug": "legacy-qa", "title": "Original legacy title", "body": "Original approved legacy project body.", "summary": "Legacy project summary", "cover": image, "cover_alt": "Fixture cover", "status": "published", "updated_at": "2020-01-01T00:00:00+00:00", "order": "1"}
+        project_file.write_text(json.dumps({"version": 1, "items": [legacy]}), encoding="utf-8")
+        editor = "/admin/manage.php?type=projects"
+        fields = dict(legacy, csrf=token, action="save", revision=legacy["updated_at"], title="Corrected title")
+        for n in range(6):
+            for key in ["image", "caption", "stage"]:
+                fields[f"gallery[{n}][{key}]"] = ""
+        status, _, _ = request(editor, fields)
+        saved = json.loads(project_file.read_bytes())["items"][0]
+        check(status == 303 and saved["title"] == "Corrected title" and saved["body"] == legacy["body"] and not saved["case_schema"], "Editing a legacy title must preserve its approved body-only presentation")
+        fields.update(revision=saved["updated_at"], **{"gallery[0][image]": image, "gallery[0][caption]": "Test photo", "gallery[0][stage]": "before"})
+        before_change = project_file.read_bytes()
+        _, result, _ = request(editor, fields)
+        check("Vaka yayımlanamıyor" in result and project_file.read_bytes() == before_change, "Actual gallery content must still require complete, approved case details")
         print(json.dumps({"passed": True, "auth_required": True, "csrf_required": True, "get_read_only": True, "preview_only": True, "private_backups": True, "owner_edits_preserved": True, "idempotent": True, "cli_wrappers_passed": True, "external_mail_sent": False}))
     finally:
         server.terminate()

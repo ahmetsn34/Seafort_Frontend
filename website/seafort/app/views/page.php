@@ -15,7 +15,7 @@ if ($contact) {
             $enquiryActions[] = ['href' => '#enquiry-panel', 'label' => $enquiryKind === 'career' ? 'Application form' : 'Project enquiry form'];
         }
         if ($enquiryForm['direct_email'] !== '') {
-            $emailAction = ['href' => 'mailto:'.rawurlencode($enquiryForm['direct_email']), 'label' => $enquiryForm['email_label']];
+            $emailAction = ['href' => sf_mailto_url($enquiryForm['direct_email']), 'label' => $enquiryForm['email_label']];
             if ($enquiryForm['preview']) array_unshift($enquiryActions, $emailAction);
             else $enquiryActions[] = $emailAction;
         }

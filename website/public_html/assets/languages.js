@@ -30,19 +30,10 @@
     document.documentElement.dataset.languageState = 'ready';
     return;
   }
-  const ui = {
-    tr: {'Language':'Dil','Play slideshow':'Slaytı oynat','Pause slideshow':'Slaytı duraklat','Play':'Oynat','Pause':'Duraklat','Open menu':'Menüyü aç','Close menu':'Menüyü kapat'},
-    ar: {'Language':'اللغة','Play slideshow':'تشغيل عرض الشرائح','Pause slideshow':'إيقاف عرض الشرائح مؤقتًا','Play':'تشغيل','Pause':'إيقاف مؤقت','Open menu':'فتح القائمة','Close menu':'إغلاق القائمة'},
-    ru: {'Language':'Язык','Play slideshow':'Запустить слайд-шоу','Pause slideshow':'Приостановить слайд-шоу','Play':'Воспроизвести','Pause':'Пауза','Open menu':'Открыть меню','Close menu':'Закрыть меню'},
-    'zh-CN': {'Language':'语言','Play slideshow':'播放幻灯片','Pause slideshow':'暂停幻灯片','Play':'播放','Pause':'暂停','Open menu':'打开菜单','Close menu':'关闭菜单'}
-  };
   const normalize = value => value.replace(/\s+/g, ' ').trim();
   fetch('/translations/?lang=' + encodeURIComponent(language), {credentials:'same-origin'})
     .then(response => { if (!response.ok) throw new Error('Language unavailable'); return response.json(); })
     .then(catalog => {
-      Object.assign(catalog, ui[language]);
-      picker.setAttribute('aria-label', ui[language].Language);
-      document.querySelector('label[for="site-language"]').textContent = ui[language].Language;
       const translate = value => {
         const key = normalize(value);
         if (!Object.hasOwn(catalog, key) || typeof catalog[key] !== 'string') return value;
@@ -50,6 +41,10 @@
         return edges[1] + catalog[key] + edges[2];
       };
       const excluded = node => node.parentElement && node.parentElement.closest('script,style,textarea,input,code,[data-no-translate]');
+      // The dock keeps language names in their own language; localise its controls separately.
+      picker.setAttribute('aria-label', translate('Language'));
+      dock.querySelector('label').textContent = translate('Language');
+      dock.querySelector('summary').setAttribute('aria-label', translate('Choose language'));
       const attributes = ['aria-label','placeholder','alt'];
       const applyElement = element => {
         if (element.closest('[data-no-translate]')) return;

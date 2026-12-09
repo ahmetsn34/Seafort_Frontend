@@ -10,7 +10,7 @@ $meta = ['settings'=>['title'=>'İletişim ve WhatsApp','intro'=>'E-posta adresi
 $meta['intro'] .= ' Site ana dili İngilizcedir. Diğer dil seçenekleri bu sürümün çevirilerini gösterir; sonradan eklediğiniz yeni metinler, çevirileri güncellenene kadar İngilizce görünür.';
 $defaults = sf_content_defaults($type);
 $content = sf_content_read($type);
-$revision = sf_content_revision($type);
+$revision = sf_content_digest($content);
 $slug = is_string($_GET['page'] ?? null) ? $_GET['page'] : (string) ($content['pages'][0]['slug'] ?? '');
 if($type==='pages'&&$slug==='references'){header('Location: /admin/references.php?tab=settings',true,303);exit;}
 $pageIndex = null;

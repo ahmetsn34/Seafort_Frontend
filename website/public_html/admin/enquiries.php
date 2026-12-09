@@ -46,7 +46,7 @@ if(($_SERVER['REQUEST_METHOD']??'')==='POST'){
     catch(Throwable){$error='İşlem tamamlanamadı. Mevcut kayıtlar korunuyor; dosya izinlerini kontrol edin.';}
 }
 if(isset($_SESSION['enquiry_notice'])){$notice=(string)$_SESSION['enquiry_notice'];unset($_SESSION['enquiry_notice']);}
-$settings=sf_enquiry_settings();$revision=sf_enquiry_settings_revision();
+$settings=sf_enquiry_settings();$revision=sf_content_digest($settings);
 $items=[];$selected=null;
 try{$items=sf_enquiry_list();if($selectedId!==''){$selected=sf_enquiry_find($selectedId);if(!$selected)$error='Başvuru bulunamadı.';}}
 catch(Throwable){$error='Başvuru kayıtları okunamadı. Sunucu dosya izinlerini kontrol edin.';}

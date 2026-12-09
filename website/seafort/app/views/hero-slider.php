@@ -48,8 +48,6 @@ $meta = $homeContent['meta'];
             </div>
             <button type="button" class="carousel-playback" data-playback aria-label="Pause slideshow"><svg class="playback-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg><svg class="playback-play" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5Z"/></svg><span data-playback-label>Pause</span></button>
         </div>
-        <?php else: ?>
-        <a class="carousel-scroll" href="#services"><span>OUR SERVICES</span></a>
         <?php endif; ?>
     </div>
     <p class="carousel-sr-only" data-slide-announcement aria-live="polite" aria-atomic="true"></p>

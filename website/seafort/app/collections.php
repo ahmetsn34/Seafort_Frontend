@@ -53,7 +53,11 @@ function sf_project_is_case(array $project): bool
     foreach (['need','scope','method','result','customer_name','timeframe','acceptance_status'] as $key) {
         if (is_string($project[$key] ?? null) && trim($project[$key]) !== '') return true;
     }
-    return !empty($project['gallery']);
+    // The editor submits all six gallery slots, including empty ones.
+    foreach ((array) ($project['gallery'] ?? []) as $photo) {
+        if (is_array($photo) && is_string($photo['image'] ?? null) && trim($photo['image']) !== '') return true;
+    }
+    return false;
 }
 
 function sf_project_publication_gaps(array $project): array

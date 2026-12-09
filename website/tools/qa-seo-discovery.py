@@ -152,6 +152,31 @@ with tempfile.TemporaryDirectory(prefix="seafort-discovery-qa-") as temporary:
         check(paths == "/blog/?page=2", "Valid second archive pages need their own canonical")
         check(json.loads(cli("$_GET=['page'=>'2','q'=>'fixture'];echo json_encode(sf_discovery_canonical_path('/blog/'));")) == "/blog/", "Filtered archive canonical must remain clean")
 
+        image = Path("archive/steel-finishing.webp")
+        (public / "assets" / image.parent).mkdir(parents=True, exist_ok=True)
+        shutil.copy2(SOURCE / "public_html/assets" / image, public / "assets" / image)
+        check(origin + "/projects/" in sitemap()[0], "A public field portfolio must be discoverable without inventing a project")
+        photo_page = request("/projects/")[1]
+        check('alt="Worker grinding steelwork from scaffold access"' in photo_page and 'src="/assets/archive/hull-coating.webp"' not in photo_page, "Render only available activity photographs")
+
+        (storage / "brochures").mkdir()
+        general = "a" * 32 + ".pdf"
+        specific = "b" * 32 + ".pdf"
+        store("brochures.json", {"general": {"label": "Company PDF", "brochure_file": general}, "home": {"label": "Home PDF", "brochure_file": specific}})
+        check(origin + "/documents/" not in sitemap()[0], "A missing general file is not public content")
+        general_pdf = "%PDF-1.4\n% fixture general brochure"
+        specific_pdf = "%PDF-1.4\n% fixture home brochure"
+        (storage / "brochures" / general).write_bytes(general_pdf.encode())
+        check(origin + "/documents/" in sitemap()[0] and origin + "/certificates/" not in sitemap()[0], "A real general brochure makes only the document library discoverable")
+        status, payload, headers = request("/brochure/?page=home")
+        check(status == 200 and payload == general_pdf and headers.get_content_type() == "application/pdf", "Unavailable page-specific files must fall back to the company brochure")
+        check('href="/brochure/?page=general"' in request("/documents/?category=brochure")[1], "A brochure filter must find the general brochure")
+        for filters in ["category=sustainability", "language=tr"]:
+            library = request("/documents/?" + filters)[1]
+            check('href="/brochure/?page=general"' not in library and "No documents match these filters." in library and "Clear filters" in library, "Unrelated filters must not return the general brochure")
+        (storage / "brochures" / specific).write_bytes(specific_pdf.encode())
+        check(request("/brochure/?page=home")[1] == specific_pdf, "A valid page-specific brochure still takes priority")
+
         published_project = {"id": "public", "slug": "published-case", "title": "Published case", "summary": "Approved legacy project scope.", "body": "A published legacy project fixture with no private evidence.", "status": "published", "cover": "/assets/references/legacy-01.png", "updated_at": "2026-04-05T06:07:08Z"}
         store("projects.json", {"items": [published_project, dict(published_project, id="draft", slug="draft-case", status="draft")]})
         urls, _ = sitemap()

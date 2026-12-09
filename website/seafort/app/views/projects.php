@@ -1,10 +1,12 @@
 <?php
 $copy=$homeContent['projects'];
+$activities=sf_project_activities($copy);
 $projects=sf_collection('projects',true);
 $category=is_string($_GET['category'] ?? null)?trim($_GET['category']):'';
 $categories=array_values(array_filter(array_unique(array_column($projects,'category'))));sort($categories);
 $filtered=array_values(array_filter($projects,static fn(array $p):bool=>$category==='' || ($p['category'] ?? '')===$category));
-site_header('Projects',$route,'Project information and work scopes from Seafortâ€™s marine and offshore activities.');
+$intro=$projects ? $copy['description'] : ($activities ? $copy['activities_intro'] : $copy['empty_body']);
+site_header('Projects',$route,$intro);
 ?>
 <main id="main">
 <section class="projects-hero" aria-labelledby="project-heading">
@@ -12,20 +14,20 @@ site_header('Projects',$route,'Project information and work scopes from Seafortâ
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Projects</span></nav>
         <div class="projects-title">
             <div><p class="eyebrow eyebrow-light"><?=h($copy['eyebrow'])?></p><h1 id="project-heading"><?=site_lines($copy['title'])?></h1></div>
-            <p><?=h($projects ? $copy['description'] : $copy['activities_intro'])?></p>
+            <p><?=h($intro)?></p>
         </div>
-        <div class="work-photo-grid">
-            <?php foreach($copy['activities'] as $activity): ?>
+        <?php if($activities): ?><div class="work-photo-grid">
+            <?php foreach($activities as $activity): ?>
             <figure class="work-photo">
                 <img src="<?=h($activity['image'])?>" alt="<?=h($activity['image_alt'])?>" width="960" height="720">
                 <figcaption>
                     <h2><?=h($activity['title'])?></h2>
                     <p><?=h($activity['body'])?></p>
-                    <a class="text-link light" href="<?=h($activity['link_href'])?>"><?=h($activity['label'])?></a>
+                    <?php if($activity['link_href']!=='' && $activity['label']!==''): ?><a class="text-link light" href="<?=h($activity['link_href'])?>"><?=h($activity['label'])?></a><?php endif; ?>
                 </figcaption>
             </figure>
             <?php endforeach; ?>
-        </div>
+        </div><?php endif; ?>
     </div>
 </section>
 <?php if($projects): ?>

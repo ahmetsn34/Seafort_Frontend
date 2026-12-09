@@ -58,6 +58,14 @@ function sf_site_settings(): array { return sf_content_read('settings'); }
 function sf_home_content(): array { return sf_content_read('home'); }
 function sf_site_pages(): array { return sf_content_read('pages'); }
 
+/** Only show an activity card when its title and photograph are available. */
+function sf_project_activities(array $projectsCopy): array
+{
+    return array_filter($projectsCopy['activities'] ?? [], static fn(array $activity): bool =>
+        trim($activity['title'] ?? '') !== '' && sf_cover_url($activity['image'] ?? '') !== ''
+    );
+}
+
 function sf_content_digest(array $data): string
 {
     return hash('sha256', json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));

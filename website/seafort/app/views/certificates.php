@@ -12,7 +12,7 @@ site_header($certificateCopy['certificate_title'],$route,$certificateCopy['certi
 <?php else:?>
     <div class="certificate-empty"><svg viewBox="0 0 80 90" aria-hidden="true"><path d="M17 7h33l16 17v56H17ZM49 7v19h17M29 40h25M29 51h25M29 62h15"/><circle cx="56" cy="65" r="11"/><path d="m49 74-2 12 9-5 9 5-2-12"/></svg>
         <div><h2><?=h($certificateCopy['certificate_empty_title'])?></h2><p><?=h($certificateCopy['certificate_empty_text'])?></p>
-        <a class="button" href="mailto:<?=h(rawurlencode($siteConfig['email']))?>?subject=Certificate%20request">Request a certificate</a></div>
+        <a class="button" href="<?=h(sf_mailto_url($siteConfig['email'],'Certificate request'))?>">Request a certificate</a></div>
     </div>
 <?php endif;?>
 </div></section></main><?php site_footer(); ?>

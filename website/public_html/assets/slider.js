@@ -53,18 +53,31 @@
   controls.querySelector('[data-previous]').addEventListener('click',()=>show(index-1,true));
   controls.querySelector('[data-next]').addEventListener('click',()=>show(index+1,true));
   dots.forEach(dot=>dot.addEventListener('click',()=>show(Number(dot.dataset.goTo),true)));
-  playback.addEventListener('click',()=>{userPaused=!userPaused;updatePlayback();schedule();});
+  playback.addEventListener('click',()=>{
+    userPaused=!userPaused;
+    if(!userPaused){
+      // An explicit Play resumes even while the button retains focus or hover.
+      focusInside=false;
+      hovering=false;
+    }
+    updatePlayback();schedule();
+  });
   carousel.addEventListener('keydown',event=>{
     if(event.target!==carousel&&!controls.contains(event.target))return;
     let next=null;
-    if(event.key==='ArrowRight')next=index+1;
-    if(event.key==='ArrowLeft')next=index-1;
+    const direction=document.documentElement.dir==='rtl'?-1:1;
+    if(event.key==='ArrowRight')next=index+direction;
+    if(event.key==='ArrowLeft')next=index-direction;
     if(event.key==='Home')next=0;
     if(event.key==='End')next=slides.length-1;
     if(next!==null){event.preventDefault();show(next,true);}
   });
-  carousel.addEventListener('mouseenter',()=>{hovering=true;clearTimer();});
-  carousel.addEventListener('mouseleave',()=>{hovering=false;schedule();});
+  carousel.addEventListener('pointerenter',event=>{
+    if(event.pointerType!=='touch'){hovering=true;clearTimer();}
+  });
+  carousel.addEventListener('pointerleave',event=>{
+    if(event.pointerType!=='touch'){hovering=false;schedule();}
+  });
   carousel.addEventListener('focusin',()=>{focusInside=true;clearTimer();});
   carousel.addEventListener('focusout',event=>{focusInside=carousel.contains(event.relatedTarget);schedule();});
   document.addEventListener('visibilitychange',schedule);

@@ -48,11 +48,15 @@ function sf_store_brochure_upload(array $file): string
 function sf_brochure_entry(string $key): ?array
 {
     $pages=sf_brochure_pages();if(!isset($pages[$key]))return null;
-    $saved=sf_content_read('brochures');$entry=$saved[$key]??null;
-    if(!$entry || ($entry['brochure_file']??'')==='')$entry=$saved['general']??null;
-    if(!$entry || ($entry['brochure_file']??'')==='')return null;
-    try{sf_brochure_path($entry['brochure_file']);}catch(InvalidArgumentException){return null;}
-    return $entry;
+    $saved=sf_content_read('brochures');
+    foreach (array_unique([$key,'general']) as $candidate) {
+        $entry=$saved[$candidate]??null;
+        if (empty($entry['brochure_file'])) continue;
+        try { sf_brochure_path($entry['brochure_file']); }
+        catch (InvalidArgumentException) { continue; }
+        return $entry;
+    }
+    return null;
 }
 
 function site_brochure(string $route): void

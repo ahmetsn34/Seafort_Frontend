@@ -10,6 +10,14 @@ $homeContent = sf_home_content();
 require_once __DIR__ . '/seo.php';
 
 function h(mixed $value): string { return sf_escape($value); }
+/** Keep the mailbox separator literal and escape special characters in the local part. */
+function sf_mailto_url(string $address, string $subject=''): string
+{
+    $separator=strrpos($address,'@');
+    if ($separator===false) return '';
+    $url='mailto:'.rawurlencode(substr($address,0,$separator)).substr($address,$separator);
+    return $subject==='' ? $url : $url.'?subject='.rawurlencode($subject);
+}
 function site_lines(string $value): string { return nl2br(h($value), false); }
 function mb_safe_query(string $value): string { return trim(substr($value,0,200)); }
 function site_social_icon(string $platform): string {
@@ -104,7 +112,7 @@ function site_header(string $title, string $route, string $description = '', arr
 <?php }
 function site_footer(): void { global $siteConfig; ?>
 <footer class="footer"><div class="wrap"><div class="footer-top">
-<div class="footer-brand"><a href="/" aria-label="Seafort home"><img src="/assets/logo-white.png" width="440" height="109" alt="Seafort Service" loading="lazy"></a><p><?=h($siteConfig['footer_tagline'])?></p><a class="footer-email" href="mailto:<?=h($siteConfig['email'])?>"><?=h($siteConfig['email'])?></a>
+<div class="footer-brand"><a href="/" aria-label="Seafort home"><img src="/assets/logo-white.png" width="440" height="109" alt="Seafort Service" loading="lazy"></a><p><?=h($siteConfig['footer_tagline'])?></p><a class="footer-email" href="<?=h(sf_mailto_url($siteConfig['email']))?>"><?=h($siteConfig['email'])?></a>
 <?php $socialLabels=['linkedin'=>'LinkedIn','instagram'=>'Instagram','youtube'=>'YouTube','facebook'=>'Facebook'];$socialLinks=[];foreach($socialLabels as $platform=>$label){try{$url=sf_social_link($platform,(string)($siteConfig['social'][$platform.'_url']??''));if($url!=='')$socialLinks[]=[$platform,$label,$url];}catch(InvalidArgumentException $e){}} if($socialLinks): ?><nav class="footer-social" aria-label="Social media"><?php foreach($socialLinks as [$platform,$label,$url]): ?><a href="<?=h($url)?>" target="_blank" rel="noopener noreferrer" data-no-translate aria-label="<?=h($label)?> (opens in a new tab)"><?=site_social_icon($platform)?><span class="sr-only"><?=h($label)?></span></a><?php endforeach; ?></nav><?php endif; ?></div>
 <nav class="footer-links" aria-label="Services and projects"><h2>Our Work</h2><a href="/services/">Our Services</a><a href="/projects/">Projects</a><a href="/references/"><?=h($siteConfig['navigation']['references_label']??'References')?></a><a href="/manpower-team/">Manpower &amp; Team</a><a href="/get-a-quote/">Get a Quote</a></nav>
 <nav class="footer-links" aria-label="Company"><h2>Company</h2><a href="/about/">About Seafort</a><a href="/values/">Our Values</a><a href="/sustainability/">Sustainability</a><a href="/marmaris/">Marmaris</a><a href="/careers/">Careers</a><a href="/blog/">Blog</a><a href="/documents/">Documents</a><a href="/certificates/"><?=h($siteConfig['navigation']['certificates_label']??'Certificates')?></a><?php if(sf_reference_custom_page('ege-derin',!$siteConfig['indexable'])): ?><a href="/ege-derin/"><?=h($siteConfig['navigation']['ege_derin_label']??'EGE DERİN')?></a><?php endif; ?><a href="/contact/">Contact</a></nav>
@@ -118,7 +126,7 @@ function site_cta(?string $label = null, ?string $href = null): void { global $h
 function site_post_card(array $post): void {
     $cover = sf_cover_url((string)($post['cover'] ?? '')) ?: '/assets/project/steel-grinding.webp';
     ?>
-<article class="post-card"><a class="post-image" href="/blog/<?=h($post['slug'])?>/"><img src="<?=h($cover)?>" alt="" loading="lazy" width="656" height="492"></a><div class="post-meta"><span><?=h($post['category'])?></span><?php if (!empty($post['published_at'])): ?><time datetime="<?=h($post['published_at'])?>"><?=h(date('d M Y', strtotime($post['published_at'])))?></time><?php endif; ?></div><h3><a href="/blog/<?=h($post['slug'])?>/"><?=h($post['title'])?></a></h3><p><?=h($post['excerpt'])?></p><a class="text-link" href="/blog/<?=h($post['slug'])?>/">Read Article</a></article>
+<article class="post-card"><a class="post-image" href="/blog/<?=h($post['slug'])?>/"><img src="<?=h($cover)?>" alt="<?=h($post['title'])?>" loading="lazy" width="656" height="492"></a><div class="post-meta"><span><?=h($post['category'])?></span><?php if (!empty($post['published_at'])): ?><time datetime="<?=h($post['published_at'])?>"><?=h(date('d M Y', strtotime($post['published_at'])))?></time><?php endif; ?></div><h3><a href="/blog/<?=h($post['slug'])?>/"><?=h($post['title'])?></a></h3><p><?=h($post['excerpt'])?></p><a class="text-link" href="/blog/<?=h($post['slug'])?>/">Read Article</a></article>
 <?php }
 function site_blog_strip(): void {
     global $homeContent;

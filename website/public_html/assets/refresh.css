@@ -161,7 +161,8 @@ input,select,textarea{font-family:var(--body)}
  .section-description{font-size:16px}.service-grid,.process-grid{gap:32px}
  .service p,.process-grid p,.capability-copy>p:not(.eyebrow),.fpu-copy>p:not(.eyebrow){font-size:16px}
  .service h3{font-size:28px}.service .text-link{font-size:14px}
- .capability-panel{gap:28px}.capability-tabs button{width:190px;min-height:72px}
+ .capability-panel{grid-template-columns:minmax(0,1fr);gap:28px}.capability-tabs button{width:190px;min-height:72px}
+ .capability-copy h3{overflow-wrap:anywhere}
  .scope-list li,.detail-row .scope-list li{font-size:15px}.capability-photo{height:300px}
  .photo-label{font-size:10px}.values-strip{padding:26px 23px}.values-strip .text-link{grid-column:auto}
  .fpu-layout{grid-template-columns:1fr}.fpu-copy h2{font-size:36px}.fpu-copy .fpu-intro{font-size:17px!important}
@@ -283,3 +284,7 @@ img[src="/assets/archive/equipment-staging.webp"]{object-position:50% 50%}
 @media(max-width:1080px){.scrolled .primary-nav .nav-link,.scrolled .menu-toggle{color:inherit}.scrolled .primary-nav .nav-link.active,.scrolled .primary-nav .nav-link:hover{color:#81c8e9}.manpower-grid{gap:16px}.manpower-card{padding:24px 20px}.manpower-card h3{font-size:22px}}
 @media(max-width:760px){.manpower-grid{grid-template-columns:1fr}.manpower-stats{padding:26px 24px;gap:20px;margin-bottom:48px}.manpower-stats>div+div{padding-inline-start:24px}.manpower-stats dt{font-size:13px}.manpower-planning{display:block}.manpower-planning .scope-list{margin-top:22px}.manpower-planning .text-link{display:inline-flex}.footer-top{gap:36px;grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
 @media(max-width:360px){.manpower-stats{padding:24px 18px;gap:14px}.manpower-stats>div+div{padding-inline-start:18px}.manpower-stats dd{font-size:34px}}
+@media (max-width:600px) {
+    .latest .section-intro > div { min-width:0; max-width:100%; }
+    .latest .section-intro h2 { hyphens:auto; overflow-wrap:anywhere; }
+}
