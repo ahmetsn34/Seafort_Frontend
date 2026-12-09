@@ -59,6 +59,9 @@ function sf_content_schema_merge(array $defaults, array $saved): array
 function sf_content_snapshot(string $type, array $defaults, array $stored): array
 {
     $content = sf_content_schema_merge($defaults, $stored);
+    if ($type === 'home' && ($content['fpu']['definition'] ?? null) === 'A Floating Production Unit (FPU) is an offshore platform that receives oil or gas from subsea wells and processes it at sea.') {
+        $content['fpu']['definition'] = $defaults['fpu']['definition'];
+    }
     if ($type === 'home') $content = sf_photo_edition('home', $content);
     if ($type === 'pages') {
         foreach ($content['pages'] as &$page) {
