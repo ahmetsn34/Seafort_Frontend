@@ -14,7 +14,6 @@ function sf_reference_logos_markup(array $items,array $settings): void
     $moving=count($items)>=4;
     ?><section class="reference-logos-section section" aria-labelledby="reference-logos-title"><div class="wrap"><div class="reference-section-heading"><div><p class="eyebrow"><?=sf_escape($settings['logos_eyebrow'])?></p><h2 id="reference-logos-title"><?=sf_escape($settings['logos_title'])?></h2></div><a class="text-link" href="/references/">View all references <span aria-hidden="true">↗</span></a></div>
     <?php if($settings['logos_intro']!==''):?><p class="reference-section-intro"><?=sf_escape($settings['logos_intro'])?></p><?php endif;?>
-    <?php if($moving):?><input class="reference-pause-input" type="checkbox" id="pause-reference-logos"><label class="reference-pause-label" for="pause-reference-logos">Pause logo animation</label><?php endif;?>
     <div class="reference-logo-viewport <?=$moving?'has-motion':''?>" tabindex="0" role="region" aria-label="Company references; focus to pause"><div class="reference-logo-track"><div class="reference-logo-set"><?php foreach($items as $item)sf_reference_logo_markup($item);?></div><?php if($moving):?><div class="reference-logo-set reference-logo-duplicate" aria-hidden="true"><?php foreach($items as $item)sf_reference_logo_markup($item,true);?></div><?php endif;?></div></div></div></section><?php
 }
 function sf_reference_quote_card(array $item): void
